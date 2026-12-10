@@ -355,6 +355,31 @@ footer a{color:var(--muted)}
   .reveal{opacity:1;transform:none}
   .hero h1 .line>span,.hero .fade{transform:none;opacity:1}
 }
+/* savings calculator */
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.calc-in,.calc-out{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:32px}
+.calc-in h3,.calc-out h3{font-size:26px;margin-bottom:6px}
+.calc-in .hint{color:var(--muted);font-size:15px;margin:0 0 22px}
+.cf{margin:0 0 24px}
+.cf:last-child{margin-bottom:0}
+.cf label{display:flex;justify-content:space-between;gap:16px;align-items:baseline;font-weight:700;font-size:16px}
+.cf label output{font-family:var(--serif);font-size:26px;color:var(--brass);font-weight:500;white-space:nowrap}
+.cf small{display:block;color:var(--muted);font-size:14px;line-height:1.45;margin-top:2px}
+.cf input[type=range]{width:100%;margin-top:12px;accent-color:var(--brass);height:28px}
+.calc-out{background:var(--navy);color:#fff;border-color:var(--navy);position:sticky;top:100px}
+.calc-out h3{color:#fff}
+.kpi{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0}
+.kpi div{background:var(--navy-2);border:1px solid var(--line-dark);border-radius:14px;padding:16px 18px}
+.kpi b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(30px,3.4vw,40px);line-height:1.05;color:var(--brass-2)}
+.kpi span{display:block;font-size:14px;color:#c6ccd6;margin-top:6px;line-height:1.4}
+.kpi .big{grid-column:1/-1}
+.kpi .big b{font-size:clamp(40px,5vw,56px)}
+.calc-list{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:8px;font-size:15px;color:#c6ccd6}
+.calc-list li{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line-dark);padding-top:8px}
+.calc-list li b{color:#fff;font-weight:700;white-space:nowrap}
+.calc-note{font-size:13px;color:#9aa3b0;margin:14px 0 0;line-height:1.5}
+.calc-plus{margin:24px 0 0;padding:16px 18px;border-radius:14px;background:var(--brass-soft);color:var(--ink);font-size:15px;line-height:1.5}
+@media (max-width:900px){.calc{grid-template-columns:1fr}.calc-out{position:static}}
 </style>
 </head>
 <body id="top">
@@ -821,6 +846,47 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
+<!-- SAVINGS CALCULATOR -->
+<section id="rechner" aria-labelledby="calc-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Ersparnis-Rechner</span>
+      <h2 id="calc-h">Was bringt Ihnen <em>Entlastung im Büro?</em></h2>
+      <p>Schieben Sie die Regler auf die Werte Ihres Betriebs. Der Rechner zeigt, wie viel Zeit Sie zurückgewinnen, was diese Zeit für Sie wert ist und was zusätzlich drin ist, wenn kein Angebot mehr liegen bleibt.</p>
+    </div>
+    <div class="calc reveal d1">
+      <form class="calc-in" id="calcForm" onsubmit="return false">
+        <h3>Ihre Werte</h3>
+        <p class="hint">Grobe Schätzungen reichen völlig.</p>
+        <div class="cf"><label for="c-hours">Büroarbeit pro Woche <output id="o-hours"></output></label><small>E-Mails, Anfragen, Angebote, Termine, Belege, Website</small><input type="range" id="c-hours" min="2" max="30" step="1" value="10"></div>
+        <div class="cf"><label for="c-share">Davon kann ich übernehmen <output id="o-share"></output></label><small>Alles, wofür nicht Ihr Fachwissen als Meister nötig ist</small><input type="range" id="c-share" min="20" max="90" step="5" value="60"></div>
+        <div class="cf"><label for="c-own">Wert Ihrer eigenen Arbeitsstunde <output id="o-own"></output></label><small>Was eine Stunde Arbeit im Auftrag oder in der Werkstatt einbringt</small><input type="range" id="c-own" min="30" max="150" step="5" value="65"></div>
+        <div class="cf"><label for="c-rate">Mein Stundensatz <output id="o-rate"></output></label><small>Je nach Aufgabe 40 bis 60 €, siehe Honorar</small><input type="range" id="c-rate" min="40" max="60" step="1" value="45"></div>
+        <div class="cf"><label for="c-offers">Angebote pro Monat <output id="o-offers"></output></label><small>Wie viele Angebote Sie im Monat verschicken</small><input type="range" id="c-offers" min="0" max="60" step="1" value="12"></div>
+        <div class="cf"><label for="c-value">Durchschnittlicher Auftragswert <output id="o-value"></output></label><small>Netto, grob geschätzt</small><input type="range" id="c-value" min="200" max="20000" step="100" value="2500"></div>
+        <div class="cf"><label for="c-win">Mehr Zusagen durch Nachfassen <output id="o-win"></output></label><small>Zusätzliche Aufträge, wenn jedes Angebot freundlich nachgefasst wird</small><input type="range" id="c-win" min="0" max="20" step="1" value="5"></div>
+      </form>
+      <div class="calc-out" aria-live="polite">
+        <h3>Ihr Ergebnis pro Monat</h3>
+        <div class="kpi">
+          <div><b id="r-time"></b><span>Stunden mehr für Aufträge, Kunden oder Feierabend</span></div>
+          <div><b id="r-days"></b><span>volle Arbeitstage à 8 Stunden</span></div>
+          <div class="big"><b id="r-total"></b><span>Vorteil pro Monat für Ihren Betrieb, nach Abzug meines Honorars</span></div>
+        </div>
+        <ul class="calc-list">
+          <li>Wert Ihrer zurückgewonnenen Zeit <b id="r-gain"></b></li>
+          <li>Mein Honorar für diese Stunden <b id="r-cost"></b></li>
+          <li>Umsatz aus zusätzlichen Zusagen <b id="r-extra"></b></li>
+          <li>Hochgerechnet aufs Jahr <b id="r-year"></b></li>
+        </ul>
+        <a class="btn btn-gold" href="https://cal.com/nicole-schmidt-dibq14/kennenlernen-buerohilfe" target="_blank" rel="noopener">Kostenloses Kennenlernen buchen</a>
+        <div class="calc-plus">Im Vergleich zu einer festen Bürokraft zahlen Sie nur die tatsächlich geleisteten Stunden: keine Lohnnebenkosten, kein Arbeitsplatz, keine Einarbeitung, kein Ausfall bei Urlaub oder Krankheit.</div>
+        <p class="calc-note">Beispielrechnung auf Basis Ihrer eigenen Angaben, keine Zusage eines bestimmten Ergebnisses. Ein Monat wird mit 4,33 Wochen gerechnet. Ich übernehme die Stunden, die Ihnen frei werden, zu meinem Stundensatz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- RATES -->
 <section id="honorar" class="dark" aria-labelledby="rate-h">
   <div class="wrap">
@@ -1052,6 +1118,27 @@ footer a{color:var(--muted)}
     }, {threshold:.6});
     bo.observe(document.getElementById('ba'));
   }
+})();
+</script>
+<script>
+(function(){
+  var f = document.getElementById('calcForm'); if(!f) return;
+  var eur = function(n){ return Math.round(n).toLocaleString('de-DE') + ' €'; };
+  var num = function(n,d){ return n.toLocaleString('de-DE',{minimumFractionDigits:d||0,maximumFractionDigits:d||0}); };
+  var v = function(id){ return +document.getElementById(id).value; };
+  var set = function(id,t){ document.getElementById(id).textContent = t; };
+  function run(){
+    var h=v('c-hours'), s=v('c-share'), own=v('c-own'), rate=v('c-rate'), off=v('c-offers'), val=v('c-value'), win=v('c-win');
+    set('o-hours', h + ' Std.'); set('o-share', s + ' %'); set('o-own', own + ' €'); set('o-rate', rate + ' €');
+    set('o-offers', off); set('o-value', eur(val)); set('o-win', '+' + win + ' %');
+    var freed = h * s / 100 * 4.33;
+    var gain = freed * own, cost = freed * rate, extra = off * win / 100 * val;
+    var total = gain - cost + extra;
+    set('r-time', num(freed)); set('r-days', num(freed/8,1));
+    set('r-gain', eur(gain)); set('r-cost', '− ' + eur(cost)); set('r-extra', '+ ' + eur(extra));
+    set('r-total', (total < 0 ? '− ' : '') + eur(Math.abs(total))); set('r-year', eur(total*12));
+  }
+  f.addEventListener('input', run); run();
 })();
 </script>
 </body>
