@@ -1,0 +1,965 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nicole Schmidt Virtuelle Assistenz</title>
+<meta name="claude:search" content="Website von Nicole Schmidt für virtuelle Assistenz bei kleinen, inhabergeführten Betrieben in Deutschland. Zeigt Leistungen, Kompetenzen, Ablauf, Projekte, Honorar und Kontakt, mit Scroll-Effekten in Nachtblau und Messing. Auch: VA-Portfolio, Bürodienstleistung, Landingpage.">
+<meta name="description" content="Virtuelle Assistenz für inhabergeführte Betriebe in Deutschland: E-Mails, Termine, Angebote nachfassen, Website und Kundenpost. Persönlich erreichbar, vertraulich, auf Stundenbasis.">
+<meta name="theme-color" content="#0f1b2d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0f1b2d; --navy-2:#16263d; --navy-3:#22364f;
+  --ivory:#f7f3ec; --paper:#fffdf8; --sand:#efe8dc;
+  --brass:#b08d57; --brass-2:#c9a874; --brass-soft:#f1e7d6;
+  --ink:#141a22; --muted:#5a6270; --line:#e2d9c9; --line-dark:#2c3f58;
+  --serif:"Cormorant Garamond", "Times New Roman", serif;
+  --sans:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --max:1180px; --r:18px;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ivory);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--navy);color:#fff;padding:10px 14px;border-radius:8px;z-index:100}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.08;margin:0;letter-spacing:-.005em}
+h2{font-size:clamp(38px,5vw,62px)}
+h3{font-size:28px}
+em{font-style:italic;color:var(--brass)}
+.kicker{display:inline-flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);margin-bottom:18px}
+.kicker::before{content:"";width:34px;height:1px;background:currentColor}
+.lead{font-size:20px;color:var(--muted);max-width:640px}
+
+/* progress */
+.progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--brass),var(--brass-2));z-index:60}
+
+/* header */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .4s var(--ease),box-shadow .4s,height .4s}
+header .bar{display:flex;align-items:center;justify-content:space-between;height:84px;transition:height .4s var(--ease)}
+header.scrolled{background:rgba(15,27,45,.94);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+header.scrolled .bar{height:66px}
+.brand{text-decoration:none;color:#fff;display:flex;flex-direction:column;line-height:1.1}
+.brand b{font-family:var(--serif);font-size:26px;font-weight:600;white-space:nowrap}
+.brand span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass-2)}
+nav ul{display:flex;gap:24px;white-space:nowrap;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;color:#d7dbe2;font-size:15px;font-weight:500;position:relative}
+nav a::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:100%;background:var(--brass-2);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+nav a:hover{color:#fff}nav a:hover::after{transform:scaleX(1)}
+.hright{display:flex;align-items:center;gap:18px}
+.tel{white-space:nowrap;color:#fff;text-decoration:none;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.tel svg{width:16px;height:16px;stroke:var(--brass-2)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 26px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;border:1px solid transparent;transition:transform .3s var(--ease),background .3s,color .3s,border-color .3s;cursor:pointer}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--brass);color:#fff}
+.btn-gold:hover{background:#9c7a46}
+.btn-line{border-color:rgba(255,255,255,.35);color:#fff}
+.btn-line:hover{border-color:#fff}
+.btn-sm{padding:11px 18px;font-size:14px}
+@media (max-width:1220px){nav{display:none}}
+@media (max-width:560px){.tel span{display:none}.btn-sm{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100vh;background:var(--navy);color:#fff;overflow:hidden;display:flex;align-items:center;padding:140px 0 90px}
+.hero::before{content:"";position:absolute;inset:0;background:
+  radial-gradient(900px 520px at 85% 15%,rgba(176,141,87,.22),transparent 60%),
+  radial-gradient(700px 500px at 0% 100%,rgba(34,54,79,.9),transparent 70%)}
+.hero .grain{position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:64px;align-items:center}
+.hero h1{font-size:clamp(46px,7vw,92px);margin:8px 0 26px}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line>span{display:inline-block;transform:translateY(110%);animation:rise 1.1s var(--ease) forwards}
+.hero h1 .line:nth-child(2)>span{animation-delay:.12s}
+.hero h1 .line:nth-child(3)>span{animation-delay:.24s}
+@keyframes rise{to{transform:none}}
+.hero .lead{color:#c6ccd6;font-size:21px}
+.hero .fade{opacity:0;transform:translateY(18px);animation:fadeup 1s .5s var(--ease) forwards}
+.hero .fade.d2{animation-delay:.7s}.hero .fade.d3{animation-delay:.9s}
+@keyframes fadeup{to{opacity:1;transform:none}}
+.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.trust{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line-dark);font-size:15px;color:#c6ccd6}
+.trust span{display:flex;align-items:center;gap:8px}
+.trust span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brass-2)}
+.portrait-wrap{position:relative;justify-self:end;width:100%;max-width:420px}
+.portrait-frame{position:relative;border-radius:220px 220px 22px 22px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(160deg,var(--navy-3),var(--navy-2));border:1px solid rgba(201,168,116,.35);will-change:transform}
+.portrait-frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
+.portrait-ring{position:absolute;inset:-18px;border-radius:240px 240px 30px 30px;border:1px solid rgba(201,168,116,.25);pointer-events:none}
+.badge{position:absolute;left:-36px;bottom:42px;background:var(--paper);color:var(--ink);border-radius:16px;padding:16px 20px;box-shadow:0 24px 50px rgba(0,0,0,.28);max-width:250px;font-size:14px;line-height:1.45}
+.badge b{display:block;font-family:var(--serif);font-size:22px;font-weight:600}
+.badge .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3d9a6b;margin-right:6px;box-shadow:0 0 0 4px rgba(61,154,107,.18)}
+.scrollcue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#8d97a6}
+.scrollcue i{width:1px;height:44px;background:linear-gradient(var(--brass-2),transparent);animation:cue 2s infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:48px}.portrait-wrap{justify-self:start;max-width:320px;margin-left:18px}.badge{left:-10px;bottom:24px}.scrollcue{display:none}}
+
+/* marquee */
+.marquee{background:var(--brass);color:#fff;overflow:hidden;padding:18px 0;white-space:nowrap}
+.marquee-track{display:inline-flex;gap:0;animation:marq 38s linear infinite}
+.marquee span{font-family:var(--serif);font-size:26px;font-style:italic;padding:0 30px;display:inline-flex;align-items:center;gap:60px}
+.marquee span::after{content:"✦";font-style:normal;font-size:14px;opacity:.8}
+@keyframes marq{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:130px 0;position:relative}
+.sec-head{max-width:760px;margin-bottom:64px}
+.sec-head p{color:var(--muted);font-size:20px;margin:20px 0 0}
+.dark{background:var(--navy);color:#fff}
+.dark .sec-head p,.dark .lead{color:#c6ccd6}
+.sand{background:var(--sand)}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.1s}.reveal.d2{transition-delay:.2s}.reveal.d3{transition-delay:.3s}.reveal.d4{transition-delay:.4s}.reveal.d5{transition-delay:.5s}
+
+/* pain */
+.pain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.pain{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:30px 32px;display:grid;grid-template-columns:56px 1fr;gap:20px;align-items:start;transition:transform .4s var(--ease),box-shadow .4s}
+.pain:hover{transform:translateY(-4px);box-shadow:0 22px 50px rgba(15,27,45,.08)}
+.pain .q{font-family:var(--serif);font-size:56px;line-height:.8;color:var(--brass)}
+.pain h3{font-size:25px;margin-bottom:6px}
+.pain p{margin:0;color:var(--muted);font-size:17px}
+.pain-answer{margin-top:44px;font-family:var(--serif);font-size:clamp(28px,3.4vw,40px);line-height:1.25;max-width:860px}
+@media (max-width:820px){.pain-grid{grid-template-columns:1fr}}
+
+/* services */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-dark);border:1px solid var(--line-dark);border-radius:var(--r);overflow:hidden}
+.svc{background:var(--navy);padding:38px 34px;position:relative;overflow:hidden;transition:background .4s}
+.svc::before{content:"";position:absolute;left:0;top:0;height:2px;width:100%;background:var(--brass-2);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.svc:hover{background:var(--navy-2)}.svc:hover::before{transform:scaleX(1)}
+.svc .ic{width:52px;height:52px;border-radius:14px;border:1px solid rgba(201,168,116,.45);display:grid;place-items:center;margin-bottom:24px}
+.svc .ic svg{width:24px;height:24px;stroke:var(--brass-2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.svc h3{font-size:28px;margin-bottom:10px;color:#fff}
+.svc p{color:#b9c0cb;font-size:16.5px;margin:0 0 18px}
+.svc .res{font-size:14.5px;color:#fff;padding-top:16px;border-top:1px solid var(--line-dark)}
+.svc .res small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass-2);font-weight:700;margin-bottom:4px}
+.svc.feature{background:linear-gradient(160deg,#1c2f4a,var(--navy))}
+@media (max-width:980px){.svc-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.svc-grid{grid-template-columns:1fr}}
+
+/* skills */
+#kompetenzen{background:var(--paper)}
+.sk-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.sk{border:1px solid var(--line);border-radius:var(--r);padding:32px 30px;background:var(--ivory);position:relative;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s}
+.sk::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.sk:hover{transform:translateY(-4px);box-shadow:0 22px 50px rgba(15,27,45,.08)}.sk:hover::after{transform:scaleX(1)}
+.sk-head{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.sk-n{font-family:var(--serif);font-size:20px;color:var(--brass);font-style:italic}
+.sk h3{font-size:28px}
+.sk ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.sk li{display:grid;grid-template-columns:18px 1fr;gap:8px;font-size:16.5px;color:#2b333e}
+.sk li::before{content:"";width:6px;height:6px;margin-top:10px;border-radius:50%;background:var(--brass)}
+.tools-band{margin-top:44px;padding:30px 32px;border-radius:var(--r);background:var(--navy);color:#fff;display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center}
+.tools-label{font-family:var(--serif);font-size:26px;line-height:1.15}
+.tools-list{display:flex;flex-wrap:wrap;gap:8px}
+.tools-list span{font-size:14.5px;padding:7px 14px;border-radius:999px;border:1px solid var(--line-dark);color:#dfe3ea;transition:border-color .3s,color .3s}
+.tools-list span:hover{border-color:var(--brass-2);color:#fff}
+@media (max-width:980px){.sk-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){.sk-grid{grid-template-columns:1fr}.tools-band{grid-template-columns:1fr}}
+
+/* before/after */
+.ba{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center}
+.ba-box{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(15,27,45,.12);aspect-ratio:5/4;background:var(--paper);user-select:none;touch-action:pan-y}
+.ba-pane{position:absolute;inset:0;padding:28px 30px}
+.ba-before{background:#f3eee6}
+.ba-after{background:var(--paper);clip-path:inset(0 0 0 50%)}
+.ba-label{position:absolute;top:16px;font-size:11px;letter-spacing:.2em;font-weight:700;text-transform:uppercase;padding:6px 12px;border-radius:999px;z-index:3}
+.ba-before .ba-label{left:16px;background:#e6dccd;color:#6b5a40}
+.ba-after .ba-label{right:16px;background:var(--navy);color:#fff}
+.mails{margin-top:38px;display:grid;gap:8px}
+.mail{background:#fff;border:1px solid #e5dccd;border-radius:10px;padding:10px 14px;font-size:14px;display:flex;justify-content:space-between;gap:10px;transform:rotate(var(--rt,0deg))}
+.mail b{font-weight:700}.mail i{font-style:normal;color:#a0522d;font-size:12.5px;white-space:nowrap}
+.sticky-note{position:absolute;right:26px;bottom:28px;background:#fbe9a6;padding:14px 16px;width:170px;font-size:14px;transform:rotate(4deg);box-shadow:0 10px 20px rgba(0,0,0,.08);font-family:"Bradley Hand","Segoe Print",cursive}
+.week{margin-top:38px}
+.week h4{font-family:var(--serif);font-size:28px;font-weight:600;margin:0 0 4px}
+.week .sub{font-size:14px;color:var(--muted);margin-bottom:16px}
+.row{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.row .ck{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--brass);display:grid;place-items:center;color:var(--brass);font-size:13px;font-weight:700}
+.row .st{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--brass-soft);color:#7a5b2c;white-space:nowrap}
+.row .st.ok{background:#e3efe8;color:#2e6b4d}
+.ba-handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--brass);z-index:4;transform:translateX(-1px)}
+.ba-handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--brass);color:#fff;display:grid;place-items:center;font-size:20px;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:5;margin:0}
+.ba-hint{font-size:14px;color:var(--muted);margin-top:14px;text-align:center}
+.ba ul{list-style:none;padding:0;margin:30px 0 0;display:grid;gap:14px}
+.ba li{display:grid;grid-template-columns:28px 1fr;gap:12px;font-size:18px}
+.ba li::before{content:"";width:22px;height:22px;margin-top:4px;border-radius:50%;background:var(--brass-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b08d57' stroke-width='3'%3E%3Cpath d='M5 12l4 4 10-10'/%3E%3C/svg%3E") center/12px no-repeat}
+@media (max-width:900px){.ba{grid-template-columns:1fr}.ba-box{aspect-ratio:auto;height:560px}}
+@media (max-width:480px){.mail{font-size:13px}.sticky-note{display:none}}
+
+/* process sticky */
+.proc{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px}
+.proc-side{position:sticky;top:120px;align-self:start}
+.proc-steps{position:relative;padding-left:46px}
+.proc-line{position:absolute;left:12px;top:8px;bottom:8px;width:2px;background:var(--line)}
+.proc-line i{position:absolute;inset:0;background:var(--brass);transform-origin:top;transform:scaleY(0)}
+.step{position:relative;padding:0 0 70px}
+.step:last-child{padding-bottom:0}
+.step .n{position:absolute;left:-46px;top:0;width:26px;height:26px;border-radius:50%;background:var(--ivory);border:2px solid var(--line);transition:border-color .5s,background .5s}
+.step.on .n{border-color:var(--brass);background:var(--brass)}
+.step small{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);font-weight:700}
+.step h3{font-size:34px;margin:6px 0 10px}
+.step p{color:var(--muted);margin:0;font-size:18px;max-width:520px}
+.step .pill{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 14px}
+@media (max-width:900px){.proc{grid-template-columns:1fr;gap:50px}.proc-side{position:static}}
+
+/* projects */
+.proj-intro{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+.proj-intro .sec-head{margin-bottom:0}
+.proj-note{font-size:14px;color:#9aa3b0;max-width:360px}
+.proj-grid{display:grid;gap:32px}
+.proj{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border:1px solid var(--line-dark);border-radius:28px;overflow:hidden;background:var(--navy-2);text-decoration:none;color:#fff;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.proj:hover{transform:translateY(-4px);box-shadow:0 20px 48px rgba(0,0,0,.28)}
+.proj:focus-visible{outline:2px solid var(--brass-2);outline-offset:5px}
+.proj.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.proj.flip .stage{order:2}
+.proj .stage{position:relative;display:flex;align-items:center;min-height:380px;padding:40px 44px 48px;overflow:hidden;background:var(--stage)}
+.proj .browser{width:100%;overflow:hidden;border-radius:14px;background:#fff;box-shadow:0 30px 60px -28px rgba(30,43,51,.45)}
+.proj .bar{height:26px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#f4f2ee}
+.proj .bar i{width:9px;height:9px;border-radius:50%;background:#d9d4cb}
+.proj .browser img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top}
+.proj .phone{position:absolute;right:22px;bottom:22px;width:23%;max-width:160px;overflow:hidden;border:6px solid #1e2b33;border-radius:26px;background:#1e2b33;box-shadow:0 30px 50px -20px rgba(30,43,51,.55)}
+.proj .phone img{width:100%;aspect-ratio:9/17;object-fit:cover;object-position:top;border-radius:20px}
+.reception-stage img{width:100%;border-radius:14px;box-shadow:0 30px 60px -25px rgba(15,27,45,.55)}
+.reception-offer{margin-top:30px}
+.reception-offer .sk{border-top:3px solid #51745b}
+.reception-offer .sk::after{content:"";position:absolute;inset:0 0 auto;height:3px;background:var(--brass);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.reception-offer .sk.in::after,.reception-offer .sk:hover::after{transform:scaleX(1)}
+.reception-offer .d2::after{transition-delay:.2s}
+.reception-offer .d3::after{transition-delay:.35s}
+.project-controls{display:none}
+.project-deck.is-active .project-sticky{position:sticky;top:84px}
+.project-deck.is-active .project-window{overflow:clip;display:flow-root;padding:8px}
+.project-deck.is-active .proj-grid{display:flex;gap:0;transform:translate3d(var(--deck-offset,0),0,0)}
+.project-deck.is-active .proj{flex:0 0 100%;min-width:0;align-self:center}
+.project-deck.is-active .proj:hover{transform:none;box-shadow:none}
+.project-deck.is-active .stage{min-height:0;padding:clamp(16px,3vw,38px)}
+.project-deck.is-active .browser,.project-deck.is-active .reception-stage img{max-width:min(100%,72vh);margin-inline:auto}
+.project-deck.is-active .proj-info{padding:clamp(16px,3vw,38px);gap:8px}
+.project-deck.is-active .chips{margin:4px 0}
+.project-deck.is-active .project-controls{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:18px;padding:12px 5px 0}
+.project-controls button{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line-dark);background:var(--navy-2);color:var(--brass-2);font:inherit;cursor:pointer}
+.project-controls button:disabled{opacity:.4;cursor:default}
+.project-controls button:focus-visible{outline:2px solid var(--brass-2);outline-offset:3px}
+.project-position{display:grid;gap:5px;color:#d4dce7;font-size:13px}
+.project-position progress{width:100%;height:3px;appearance:none;border:0;background:var(--navy-3);color:var(--brass-2)}
+.project-position progress::-webkit-progress-bar{background:var(--navy-3)}
+.project-position progress::-webkit-progress-value{background:var(--brass-2)}
+.project-position progress::-moz-progress-bar{background:var(--brass-2)}
+.proj-info{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:clamp(24px,4vw,44px)}
+.proj h3{font-size:clamp(28px,3.25vw,39px)}
+.proj .lab{font-size:13px;color:var(--brass-2);font-weight:700}
+.proj p{margin:0;color:#b9c0cb;font-size:16px}
+.proj .role{font-size:14.5px;color:#fff}
+.proj .more{font-size:14px;font-weight:700;color:var(--brass-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px}.chips span{font-size:12px;letter-spacing:.04em;padding:4px 11px;border-radius:99px;border:1px solid var(--line-dark);color:var(--brass-2)}
+.wa{background:#1f8f55;color:#fff!important}
+@media (max-width:800px){
+  .proj,.proj.flip{grid-template-columns:minmax(0,1fr)}
+  .proj.flip .stage{order:0}
+  .proj .stage{min-height:0;padding:28px 28px 36px}
+  .proj .phone{right:16px;bottom:12px;width:25%;border-width:4px;border-radius:17px}
+  .proj .phone img{border-radius:12px}
+  .project-deck.is-active .stage{padding:12px}
+  .project-deck.is-active .browser,.project-deck.is-active .reception-stage img{max-width:min(100%,min(44vh,440px))}
+  .project-deck.is-active .phone{width:min(24%,11vh);bottom:8px}
+  .project-deck.is-active .proj-info{gap:5px}
+  .project-deck.is-active .proj h3{font-size:26px}
+  .project-deck.is-active .proj p{font-size:14px;line-height:1.4}
+  .project-deck.is-active .chips span{font-size:11px;padding:2px 7px}
+}
+@media (max-height:580px){
+  .project-deck.is-active .project-sticky{top:70px}
+  .project-deck.is-active .stage,
+  .project-deck.is-active .proj-info{padding:12px}
+  .project-deck.is-active .proj p{font-size:14px;line-height:1.4}
+  .project-deck.is-active .browser,.project-deck.is-active .reception-stage img{max-width:min(100%,46vh)}
+}
+@media (prefers-reduced-motion:reduce){.proj:hover{transform:none}}
+
+
+/* about */
+.about{display:grid;grid-template-columns:.85fr 1.15fr;gap:80px;align-items:center}
+.about-img{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:var(--sand)}
+.about-img img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.about-img::after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.55);border-radius:14px;pointer-events:none}
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:40px 0;padding:30px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.counters b{display:block;font-family:var(--serif);font-size:58px;line-height:1;font-weight:500;color:var(--navy)}
+.counters span{font-size:14.5px;color:var(--muted)}
+.cv{display:grid;gap:14px}
+.cv div{display:grid;grid-template-columns:110px 1fr;gap:14px;font-size:16.5px}
+.cv small{color:var(--brass);font-weight:700;font-size:13.5px;padding-top:2px}
+@media (max-width:900px){.about{grid-template-columns:1fr;gap:44px}.about-img{max-width:420px}.counters b{font-size:44px}}
+
+/* trust */
+.tr-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.tr{padding:30px 26px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}
+.tr svg{width:30px;height:30px;stroke:var(--brass);fill:none;stroke-width:1.5;margin-bottom:16px}
+.tr h3{font-size:24px;margin-bottom:8px}
+.tr p{margin:0;color:var(--muted);font-size:16px}
+@media (max-width:980px){.tr-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.tr-grid{grid-template-columns:1fr}}
+
+/* rates */
+.rates{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+.rate{border:1px solid var(--line-dark);border-radius:var(--r);padding:38px 32px;display:flex;flex-direction:column;gap:12px}
+.rate.hl{background:var(--paper);color:var(--ink);border-color:var(--paper);transform:translateY(-14px);box-shadow:0 30px 60px rgba(0,0,0,.25)}
+.rate small{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass-2);font-weight:700}
+.rate.hl small{color:var(--brass)}
+.rate b{font-family:var(--serif);font-size:50px;font-weight:500;line-height:1}
+.rate b span{font-size:20px;font-family:var(--sans);font-weight:500;color:#9aa3b0}
+.rate p{margin:0;color:#b9c0cb;font-size:16px}
+.rate.hl p{color:var(--muted)}
+.rate ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:8px;font-size:15.5px}
+.rate li::before{content:"— ";color:var(--brass-2)}
+.rates-note{margin-top:36px;color:#9aa3b0;font-size:15px;max-width:780px}
+@media (max-width:900px){.rates{grid-template-columns:1fr}.rate.hl{transform:none}}
+
+/* faq */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
+details{border-bottom:1px solid var(--line);padding:24px 0}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-family:var(--serif);font-size:27px;font-weight:600;line-height:1.2}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--sans);font-weight:400;font-size:28px;color:var(--brass);transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--muted);margin:14px 0 0;font-size:17.5px;max-width:640px}
+@media (max-width:900px){.faq{grid-template-columns:1fr;gap:30px}}
+
+/* contact */
+.contact{background:var(--navy);color:#fff;border-radius:30px;padding:80px 70px;position:relative;overflow:hidden}
+.contact::before{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;border-radius:50%;border:1px solid rgba(201,168,116,.25)}
+.contact::after{content:"";position:absolute;right:-60px;top:-60px;width:300px;height:300px;border-radius:50%;border:1px solid rgba(201,168,116,.18)}
+.contact-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;z-index:1}
+.contact h2{color:#fff}
+.contact p{color:#c6ccd6;font-size:19px}
+.cl{display:grid;gap:12px}
+.cl a{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 24px;border-radius:14px;border:1px solid var(--line-dark);text-decoration:none;color:#fff;transition:border-color .3s,background .3s,transform .3s var(--ease)}
+.cl a:hover{border-color:var(--brass-2);background:rgba(255,255,255,.03);transform:translateX(4px)}
+.cl a small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass-2);font-weight:700}
+.cl a span{font-size:18px;font-weight:600}
+.cl a.main{background:var(--brass);border-color:var(--brass)}
+.cl a.main small{color:#fff;opacity:.85}
+@media (max-width:900px){.contact{padding:56px 26px;border-radius:22px}.contact-grid{grid-template-columns:1fr;gap:36px}}
+footer{padding:40px 0 60px;color:var(--muted);font-size:14.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted)}
+
+@media (max-width:640px){section{padding:90px 0}body{font-size:17px}.hero{padding-top:120px}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .hero h1 .line>span,.hero .fade{transform:none;opacity:1}
+}
+</style>
+</head>
+<body id="top">
+
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<div class="progress" aria-hidden="true"></div>
+
+<header id="hdr">
+  <div class="wrap bar">
+    <a class="brand" href="#top"><b>Nicole Schmidt</b><span>Virtuelle Assistenz</span></a>
+    <nav aria-label="Hauptnavigation"><ul>
+      <li><a href="#leistungen">Leistungen</a></li>
+      <li><a href="#kompetenzen">Kompetenzen</a></li>
+      <li><a href="#ablauf">Ablauf</a></li>
+      <li><a href="#projekte">Projekte</a></li>
+      <li><a href="#ueber-mich">Über mich</a></li>
+      <li><a href="#honorar">Honorar</a></li>
+      <li><a href="#fragen">Fragen</a></li>
+    </ul></nav>
+    <div class="hright">
+      <a class="tel" href="tel:+491733139411"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>0173 3139411</span></a>
+      <a class="btn btn-gold btn-sm" href="#kontakt">Gespräch vereinbaren</a>
+    </div>
+  </div>
+</header>
+
+<main id="inhalt">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="grain"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="kicker fade">Für inhabergeführte Betriebe in Deutschland</span>
+      <h1>
+        <span class="line"><span>Sie führen</span></span>
+        <span class="line"><span>Ihren Betrieb.</span></span>
+        <span class="line"><span><em>Ich halte Ihnen</em></span></span>
+        <span class="line"><span><em>den Rücken frei.</em></span></span>
+      </h1>
+      <p class="lead fade d2">Lästige Büroarbeit und Buchhaltung kosten Sie täglich wertvolle Zeit, die Ihren Kunden fehlt. Ich übernehme das, verlässlich und vertraulich, damit Sie sich voll auf Ihr Geschäft konzentrieren können.</p>
+      <div class="ctas fade d3">
+        <a class="btn btn-gold" href="#kontakt">Kostenloses Kennenlerngespräch</a>
+        <a class="btn btn-line" href="#leistungen">Was ich übernehme</a>
+      </div>
+      <div class="trust fade d3">
+        <span>Persönlich erreichbar, auch per WhatsApp und Anruf</span>
+        <span>Keine lange Vertragsbindung</span>
+        <span>Abrechnung nach Stunden</span>
+        <span>Vertraulich und DSGVO-bewusst</span>
+      </div>
+    </div>
+    <div class="portrait-wrap fade d2">
+      <div class="portrait-ring"></div>
+      <div class="portrait-frame" data-parallax="0.08">
+        <img onerror="this.style.display='none'" src="/assets/img/nicole.jpg" alt="Porträt von Nicole Schmidt" width="480" height="600">
+      </div>
+      <div class="badge"><span class="dot"></span><b>Nicole Schmidt</b>Ihre feste Ansprechpartnerin, Deutsch, Englisch und Russisch</div>
+    </div>
+  </div>
+  <div class="scrollcue">Weiter<i></i></div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <span>E-Mails beantworten</span><span>Termine koordinieren</span><span>Angebote nachfassen</span><span>Belege sortieren</span><span>Rechnungen stellen</span><span>Website aktuell halten</span><span>Beschaffung organisieren</span><span>Lieferanten managen</span><span>Ordnung in der Ablage</span>
+  <span>E-Mails beantworten</span><span>Termine koordinieren</span><span>Angebote nachfassen</span><span>Belege sortieren</span><span>Rechnungen stellen</span><span>Website aktuell halten</span><span>Beschaffung organisieren</span><span>Lieferanten managen</span><span>Ordnung in der Ablage</span>
+</div></div>
+
+<!-- PAIN -->
+<section aria-labelledby="pain-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Kommt Ihnen das bekannt vor?</span>
+      <h2 id="pain-h">Ihr Betrieb läuft. <em>Der Schreibtisch</em> leider auch.</h2>
+      <p>Sie haben Ihr Unternehmen über Jahre aufgebaut. Ihre Kundschaft schätzt Sie, weil Sie gute Arbeit machen. Doch die Büroarbeit wächst mit, und digitale Aufgaben kommen ständig dazu.</p>
+    </div>
+    <div class="pain-grid">
+      <div class="pain reveal d1"><span class="q">“</span><div><h3>Abends noch E-Mails beantworten</h3><p>Tagsüber sind Sie beim Kunden, in der Werkstatt oder bei Patienten. Das Postfach wartet trotzdem.</p></div></div>
+      <div class="pain reveal d2"><span class="q">“</span><div><h3>Angebote verschickt, nie nachgefragt</h3><p>Aufträge gehen verloren, nur weil niemand Zeit hatte, freundlich nachzuhaken.</p></div></div>
+      <div class="pain reveal d3"><span class="q">“</span><div><h3>Die Website ist veraltet</h3><p>Öffnungszeiten, Preise oder Leistungen stimmen nicht mehr, und Sie wissen nicht, wie man sie ändert.</p></div></div>
+      <div class=”pain reveal d4”><span class=”q”>”</span><div><h3>Eine Bürokraft lohnt sich nicht</h3><p>Für eine feste Stelle ist zu wenig Arbeit da. Aber ein paar Stunden pro Woche würden enorm helfen.</p></div></div>
+      <div class=”pain reveal d1”><span class=”q”>”</span><div><h3>Buchhaltung liegt stapelweise hinten an</h3><p>Belege, Rechnungen, Zahlungseingänge: Der Steuerberater wartet, die Zeit läuft, aber im Tagesgeschäft kommt die Buchhaltung nie an die Reihe.</p></div></div>
+      <div class=”pain reveal d2”><span class=”q”>”</span><div><h3>Beschaffung kostet zu viel Zeit</h3><p>Angebote einholen, Lieferanten vergleichen, Bestellungen nachhalten: Aufgaben, die wichtig sind, aber selten dringend genug wirken, um Priorität zu bekommen.</p></div></div>
+    </div>
+    <p class=”pain-answer reveal”>Lassen Sie mich den ganzen Kleinkram übernehmen: <em>Büro, Buchhaltung und Beschaffung</em>, damit Sie sich wieder voll auf das konzentrieren, was Ihren Betrieb wirklich voranbringt.</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="leistungen" class="dark" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Was ich übernehme</span>
+      <h2 id="svc-h">Ihre Büroarbeit, <em>in guten Händen.</em></h2>
+      <p>Jede Aufgabe startet mit einem klar beschriebenen ersten Ergebnis. So sehen Sie nach kurzer Zeit, was Sie für Ihr Geld bekommen.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc reveal d1">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v12H5.2L4 17.2z"/><path d="M8 9h8M8 12h5"/></svg></div>
+        <h3>Kundenanfragen und E-Mails</h3>
+        <p>Ich beantworte Anfragen mit freundlichen Vorlagen, behalte offene Fragen im Blick und sortiere Reklamationen für Sie vor.</p>
+        <div class="res"><small>Ihr erstes Ergebnis</small>Eine Liste aller offenen Anfragen und fertige Antwortvorlagen</div>
+      </article>
+      <article class="svc reveal d2">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
+        <h3>Termine, Kurse und Veranstaltungen</h3>
+        <p>Anmeldungen, Wartelisten, Umbuchungen und Erinnerungen. Nach dem Termin sammle ich Rückmeldungen ein.</p>
+        <div class="res"><small>Ihr erstes Ergebnis</small>Ein geregelter Anmeldeablauf mit passenden E-Mail-Texten</div>
+      </article>
+      <article class="svc reveal d3">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M16 3h5v5"/><path d="M21 3l-7 7"/><path d="M11 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/></svg></div>
+        <h3>Angebote nachfassen</h3>
+        <p>Ich pflege Ihre Kundenkartei, halte nach, welche Angebote noch offen sind, und notiere zu jedem Kontakt den nächsten Schritt.</p>
+        <div class="res"><small>Ihr erstes Ergebnis</small>Eine Übersicht offener Angebote mit Erinnerungsterminen</div>
+      </article>
+      <article class="svc reveal d1">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7"/><path d="M12 11v10"/></svg></div>
+        <h3>Beschaffung und Lieferanten</h3>
+        <p>Angebote einholen und vergleichen, Lieferanten koordinieren, Bestellungen aufgeben und nachhalten, Rahmenverträge im Blick behalten, Lagerbestand prüfen.</p>
+        <div class="res"><small>Ihr erstes Ergebnis</small>Eine übersichtliche Lieferantenliste mit offenen Bestellungen und nächsten Schritten</div>
+      </article>
+      <article class="svc reveal d2">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg></div>
+        <h3>Vorbereitende Buchhaltung</h3>
+        <p>Belege sammeln und sortieren, Rechnungen nach Ihrer Vorgabe stellen, Zahlungseingänge prüfen und eine monatliche Übersicht für Sie oder Ihren Steuerberater bereithalten.</p>
+        <div class="res"><small>Ihr erstes Ergebnis</small>Alle Belege des laufenden Monats sortiert und aufgelistet</div>
+      </article>
+      <article class="svc reveal d2">
+        <div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg></div>
+        <h3>Ihre Website pflegen</h3>
+        <p>Ich erstelle und pflege Ihre Website: Texte, Preise und Öffnungszeiten aktuell halten, Formulare und Buchungslinks einrichten, Handyansicht prüfen. Ob bestehendes System oder neue Seite.</p>
+        <div class="res"><small>Ihr erstes Ergebnis</small>Eine überarbeitete Seite, auf der Kunden Sie leicht erreichen</div>
+      </article>
+      <article class="svc reveal d3">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 4l8 8 8-8"/></svg></div>
+        <h3>Kundenpost und Newsletter</h3>
+        <p>Aus Ihren Stichpunkten wird ein ansprechender Rundbrief. Ich prüfe Links und Testversand und nutze Inhalte auch für Social Media.</p>
+        <div class="res"><small>Ihr erstes Ergebnis</small>Ein versandfertiger Newsletter, geprüft und getestet</div>
+      </article>
+      <article class="svc reveal d3">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></div>
+        <h3>Social-Media-Beiträge</h3>
+        <p>Ich bereite Beiträge für Instagram und andere Kanäle vor: Texte, Bildhinweise und Hashtags, abgestimmt auf Ihren Ton. Sie geben frei, ich veröffentliche oder übergebe alles fertig.</p>
+        <div class="res"><small>Ihr erstes Ergebnis</small>Drei fertige Beiträge, die Sie direkt veröffentlichen können</div>
+      </article>
+      <article class="svc feature reveal d1">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></div>
+        <h3>Digitale Helfer, einfach erklärt</h3>
+        <p>Zum Beispiel: Kontaktformular-Anfragen landen automatisch in einer Liste, Gesprächsnotizen werden zu Aufgaben. Ich richte einen konkreten Ablauf ein, teste ihn und erkläre ihn Ihnen in Ruhe. Nichts geht ohne Ihre Freigabe raus.</p>
+        <div class="res"><small>Ihr erstes Ergebnis</small>Ein eingerichteter, getesteter Ablauf mit schriftlicher Anleitung</div>
+      </article>
+      <article class="svc reveal d2">
+        <div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg></div>
+        <h3>Recherche und Vergleiche</h3>
+        <p>Ob neuer Lieferant, Software oder Fördermöglichkeit: Ich vergleiche Angebote und lege Ihnen eine klare Auswahl vor.</p>
+        <div class="res"><small>Ihr erstes Ergebnis</small>Eine übersichtliche Vergleichstabelle mit Empfehlung</div>
+      </article>
+      <article class="svc reveal d3">
+        <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+        <h3>Ordnung in der Ablage</h3>
+        <p>Formulare und Infoblätter erstellen, digitale Ordner sortieren und wiederkehrende Abläufe als kurze Anleitung festhalten.</p>
+        <div class="res"><small>Ihr erstes Ergebnis</small>Eine aufgeräumte Ablage, in der alles schnell zu finden ist</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="kompetenzen" aria-labelledby="sk-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Kompetenzen</span>
+      <h2 id="sk-h">Alles, was eine gute <em>Assistenz</em> ausmacht.</h2>
+      <p>Die typischen Aufgaben einer virtuellen Assistenz, verbunden mit dem, was ich aus Gesundheitswesen, Recruiting und Website-Projekten mitbringe.</p>
+    </div>
+    <div class="sk-grid">
+      <div class="sk reveal d1">
+        <div class="sk-head"><span class="sk-n">01</span><h3>Büroorganisation</h3></div>
+        <ul><li>E-Mail-Management und Postfach-Ordnung</li><li>Kalender- und Terminverwaltung</li><li>Wiedervorlagen und Fristen im Blick</li><li>Digitale Ablage und Dokumentenpflege</li><li>Arbeitsanweisungen für wiederkehrende Abläufe</li></ul>
+      </div>
+      <div class="sk reveal d2">
+        <div class="sk-head"><span class="sk-n">02</span><h3>Kommunikation</h3></div>
+        <ul><li>Kundenanfragen schriftlich beantworten</li><li>Rückrufe und Telefonate nach Absprache</li><li>Geschäftskorrespondenz in klarer Sprache</li><li>Deutsch, Englisch und Russisch</li><li>Freundlicher Ton, auch bei Reklamationen</li></ul>
+      </div>
+      <div class="sk reveal d3">
+        <div class="sk-head"><span class="sk-n">03</span><h3>Kunden und Vertrieb</h3></div>
+        <ul><li>Kundenkartei (CRM) pflegen</li><li>Anfragen vorqualifizieren</li><li>Angebote nachhalten und nachfassen</li><li>Kontakte recherchieren, z. B. über LinkedIn und XING</li><li>Gesprächsnotizen strukturiert festhalten</li></ul>
+      </div>
+      <div class="sk reveal d1">
+        <div class="sk-head"><span class="sk-n">04</span><h3>Daten und Dokumente</h3></div>
+        <ul><li>Tabellen in Excel und Google Sheets</li><li>Listen bereinigen und aktuell halten</li><li>Formulare, Briefe und Infoblätter erstellen</li><li>Präsentationen und Vorlagen gestalten</li><li>Recherchen mit sauberer Quellenangabe</li></ul>
+      </div>
+      <div class="sk reveal d2">
+        <div class="sk-head"><span class="sk-n">05</span><h3>Online-Auftritt</h3></div>
+        <ul><li>Websites erstellen und pflegen (HTML, CSS, JavaScript)</li><li>Texte, Preise und Öffnungszeiten aktualisieren</li><li>Kontakt- und Buchungsformulare einrichten</li><li>Funktionen und Abläufe einbauen und testen</li><li>Grafiken in Canva, Grundlagen Social Media</li></ul>
+      </div>
+      <div class="sk reveal d3">
+        <div class="sk-head"><span class="sk-n">06</span><h3>Arbeitsweise</h3></div>
+        <ul><li>Selbstständig und eigenverantwortlich</li><li>Genau, auch bei Kleinigkeiten</li><li>Termingerecht und verlässlich</li><li>Diskret im Umgang mit Daten</li><li>Klare Prioritäten, kurze Wege</li></ul>
+      </div>
+    </div>
+    <div class="tools-band reveal">
+      <span class="tools-label">Programme, mit denen ich arbeite</span>
+      <div class="tools-list">
+        <span>Gmail</span><span>Google Kalender</span><span>Google Drive</span><span>Google Sheets</span><span>Microsoft Word</span><span>Microsoft Excel</span><span>Outlook</span><span>HTML/CSS</span><span>JavaScript</span><span>Canva</span><span>Tally</span><span>Airtable</span><span>Cal.com</span><span>Recruit CRM</span><span>LinkedIn</span><span>XING</span><span>Zoom</span><span>Google Meet</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section id="rezeption" class="sand" aria-labelledby="rz-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Zusatzangebot</span>
+      <h2 id="rz-h">Ihre digitale <em>Rezeption</em>, Tag und Nacht.</h2>
+      <p>Für Betriebe mit vielen Anfragen, etwa Ferienunterkünfte, Gasthöfe, Studios oder Freizeitanbieter. Ein Paket aus drei Bausteinen, das Anfragen beantwortet, Buchungen bündelt und Ihr Team informiert. Ein ähnliches System habe ich für einen Freizeitbetrieb auf Bali vorbereitet. Die technische Umsetzung erfolgt gemeinsam mit einem Entwickler, die inhaltliche Betreuung übernehme ich.</p>
+    </div>
+    <div class="sk-grid reception-offer">
+      <div class="sk reveal d1">
+        <div class="sk-head"><span class="sk-n">01</span><h3>Auskunft für Ihre Gäste</h3></div>
+        <ul><li>Beantwortet Fragen auf Ihrer Website rund um die Uhr</li><li>Antwortet in der Sprache des Gastes</li><li>Nennt Ihre echten Preise und freien Termine</li><li>Gibt an Sie ab, wenn ein Mensch gebraucht wird</li></ul>
+      </div>
+      <div class="sk reveal d2">
+        <div class="sk-head"><span class="sk-n">02</span><h3>Ihre Zentrale im Büro</h3></div>
+        <ul><li>Buchungen, Zahlungen und Rabatte an einem Ort</li><li>Alle Nachrichten übersichtlich gesammelt</li><li>Einfache Zahlen mit Vergleich zum Vormonat</li><li>Sie behalten Ihre Daten unter Kontrolle</li></ul>
+      </div>
+      <div class="sk reveal d3">
+        <div class="sk-head"><span class="sk-n">03</span><h3>Eine App für Ihr Team</h3></div>
+        <ul><li>Kalender, Nachrichten und Zahlen auf dem Handy</li><li>Meldung, wenn ein Gast Hilfe braucht</li><li>Buchungsübersicht und Teamplan immer aktuell</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="ba-h">
+  <div class="wrap ba">
+    <div class="reveal">
+      <span class="kicker">Der Unterschied</span>
+      <h2 id="ba-h">Vom Stapel zur <em>Montagsübersicht.</em></h2>
+      <p class="lead" style="margin-top:20px">Jeden Montag bekommen Sie von mir eine kurze Übersicht: Was ist erledigt, was wartet auf Sie, was steht an. Mehr müssen Sie nicht lesen.</p>
+      <ul>
+        <li>Sie entscheiden, ich erledige den Rest</li>
+        <li>Nichts geht verloren, alles hat einen nächsten Schritt</li>
+        <li>Sie behalten jederzeit den Überblick</li>
+      </ul>
+    </div>
+    <div class="reveal d2">
+      <div class="ba-box" id="ba">
+        <div class="ba-pane ba-before">
+          <span class="ba-label">Vorher</span>
+          <div class="mails">
+            <div class="mail" style="--rt:-1deg"><span><b>Familie Becker</b> · Angebot Badsanierung?</span><i>seit 9 Tagen</i></div>
+            <div class="mail" style="--rt:.6deg"><span><b>Großhandel Nord</b> · Liefertermin verschoben</span><i>ungelesen</i></div>
+            <div class="mail" style="--rt:-.4deg"><span><b>Herr Krüger</b> · Rückruf wegen Termin</span><i>seit 4 Tagen</i></div>
+            <div class="mail" style="--rt:.9deg"><span><b>Website</b> · Kontaktformular (3 neue)</span><i>ungelesen</i></div>
+            <div class="mail" style="--rt:-.7deg"><span><b>Frau Wolff</b> · Rechnung doppelt erhalten?</span><i>seit 6 Tagen</i></div>
+            <div class="mail" style="--rt:.3deg"><span><b>Steuerbüro</b> · Unterlagen fehlen noch</span><i>dringend</i></div>
+          </div>
+          <div class="sticky-note">Website-Öffnungszeiten ändern!! Angebot Becker nachfragen?</div>
+        </div>
+        <div class="ba-pane ba-after" id="baAfter">
+          <span class="ba-label">Nachher</span>
+          <div class="week">
+            <h4>Ihre Montagsübersicht</h4>
+            <div class="sub">KW 51 · vorbereitet von Nicole Schmidt</div>
+            <div class="row"><span class="ck">✓</span><span>Angebot Becker freundlich nachgefasst</span><span class="st ok">Erledigt</span></div>
+            <div class="row"><span class="ck">✓</span><span>3 Website-Anfragen beantwortet, Termine eingetragen</span><span class="st ok">Erledigt</span></div>
+            <div class="row"><span class="ck">✓</span><span>Neuer Liefertermin Großhandel im Kalender</span><span class="st ok">Erledigt</span></div>
+            <div class="row"><span class="ck">✓</span><span>Öffnungszeiten auf der Website angepasst</span><span class="st ok">Erledigt</span></div>
+            <div class="row"><span class="ck"></span><span>Rechnung Wolff: Bitte kurz prüfen</span><span class="st">Ihre Freigabe</span></div>
+            <div class="row"><span class="ck"></span><span>Unterlagen für das Steuerbüro bis Freitag</span><span class="st">Ihre Freigabe</span></div>
+          </div>
+        </div>
+        <div class="ba-handle" id="baHandle"></div>
+        <input class="ba-range" id="baRange" type="range" min="0" max="100" value="50" aria-label="Vorher und Nachher vergleichen">
+      </div>
+      <p class="ba-hint">Regler ziehen, um Vorher und Nachher zu vergleichen · Musterbeispiel, Namen erfunden</p>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="ablauf" class="sand" aria-labelledby="proc-h">
+  <div class="wrap proc">
+    <div class="proc-side reveal">
+      <span class="kicker">So arbeiten wir zusammen</span>
+      <h2 id="proc-h">In vier Schritten zu <em>mehr Ruhe.</em></h2>
+      <p class="lead" style="margin-top:20px">Ohne Risiko, ohne lange Bindung. Sie testen die Zusammenarbeit erst an einer kleinen, klar begrenzten Aufgabe.</p>
+      <div class="ctas"><a class="btn btn-gold" href="#kontakt">Ersten Schritt machen</a></div>
+    </div>
+    <div class="proc-steps" id="steps">
+      <div class="proc-line"><i id="procFill"></i></div>
+      <div class="step"><span class="n"></span><small>Schritt 1</small><h3>Ein Gespräch am Telefon</h3><p>Etwa 20 Minuten, kostenlos. Sie erzählen mir, was liegen bleibt. Ich höre zu und frage nach, welche Programme Sie nutzen.</p><span class="pill">Kostenlos und unverbindlich</span></div>
+      <div class="step"><span class="n"></span><small>Schritt 2</small><h3>Ein kleiner Probeauftrag</h3><p>Wir wählen eine Aufgabe mit einem klaren Ergebnis, zum Beispiel Ihr Postfach aufräumen oder die Website aktualisieren. Den Umfang legen wir vorher fest.</p><span class="pill">Fester Rahmen, keine Überraschungen</span></div>
+      <div class="step"><span class="n"></span><small>Schritt 3</small><h3>Zugänge sicher einrichten</h3><p>Ich bekomme nur die Zugänge, die ich wirklich brauche. Auf Wunsch unterschreibe ich eine Vertraulichkeitsvereinbarung.</p><span class="pill">Sie behalten die Kontrolle</span></div>
+      <div class="step"><span class="n"></span><small>Schritt 4</small><h3>Regelmäßige Unterstützung</h3><p>Feste Stunden pro Woche oder Monat, dazu jeden Montag Ihre kurze Übersicht. Sie können jederzeit anpassen oder pausieren.</p><span class="pill">Flexibel anpassbar</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projekte" class="dark" aria-labelledby="proj-h">
+  <div class="wrap">
+    <div class="proj-intro">
+      <div class="sec-head reveal">
+        <span class="kicker">Projekte</span>
+        <h2 id="proj-h">Was ich bereits <em>umgesetzt</em> habe.</h2>
+        <p>Websites, Abläufe und Konzepte aus meiner Arbeit und meinen eigenen Projekten.</p>
+      </div>
+      <p class="proj-note reveal d2">Eigene Projekte sind als solche gekennzeichnet. Ich nenne keine Kundenzahlen oder Umsätze, die ich nicht belegen kann.</p>
+    </div>
+    <div class="project-deck">
+      <div class="project-sticky">
+        <div class="project-window">
+          <div class="proj-grid">
+            <a class="proj case" href="/arbeitsproben/webdesign.html">
+              <div class="stage" style="--stage:#e1e6ef">
+                <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img loading="lazy" src="/assets/img/projekte/pop-cover.jpg" alt="Point of Physio: Startseite der neuen Praxis-Website"></div>
+              </div>
+              <div class="proj-info">
+                <span class="lab">Praxis-Website</span>
+                <h3>Point of Physio</h3>
+                <p>Neue Website für die Physiotherapiepraxis, in der ich arbeite: Seitenstruktur, Texte, Teamseite, Kursangebot und klare Kontaktwege.</p>
+                <p class="role">Meine Rolle: Konzeption, Texte, Gestaltung und Marketing in Wix</p>
+                <div class="chips"><span>Wix</span><span>Webdesign</span><span>Texte</span><span>Marketing</span></div>
+                <span class="more">Projekt ansehen →</span>
+              </div>
+            </a>
+            <a class="proj case flip" href="/arbeitsproben/eigenprojekte.html#horizon">
+              <div class="stage" style="--stage:#e7e4de">
+                <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img loading="lazy" src="/assets/img/projekte/horizon-start.jpg" alt="Horizon Talent: Startseite der Personalvermittlung"></div>
+                <div class="phone"><img loading="lazy" src="/assets/img/projekte/horizon-praxen-handy.jpg" alt="Horizon Talent: Praxisseite auf dem Smartphone"></div>
+              </div>
+              <div class="proj-info">
+                <span class="lab">Eigenes Projekt · live</span>
+                <h3>Horizon Talent</h3>
+                <p>Meine Personalvermittlung für Physiotherapie mit Website, getrennten Wegen für Praxen und Fachkräfte, Umsatzrechner und Bewerbungsablauf.</p>
+                <p class="role">Meine Rolle: Gründerin, Website, Texte, Anfrageprozess mit Tally und Airtable</p>
+                <div class="chips"><span>Wix</span><span>Recruiting</span><span>UX-Texte</span><span>Tally</span><span>Airtable</span></div>
+                <span class="more">Projekt ansehen →</span>
+              </div>
+            </a>
+            <a class="proj case" href="/arbeitsproben/bildungskonzept.html">
+              <div class="stage" style="--stage:#ebe7f5">
+                <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img loading="lazy" src="/assets/img/projekte/physiobridge-start.jpg" alt="PhysioBridge Germany: Startseite"></div>
+                <div class="phone"><img loading="lazy" src="/assets/img/projekte/physiobridge-campus-handy.jpg" alt="PhysioBridge Campus auf dem Smartphone"></div>
+              </div>
+              <div class="proj-info">
+                <span class="lab">Konzept</span>
+                <h3>PhysioBridge</h3>
+                <p>Brückenprogramm für internationale Physiotherapeuten: 12 Module, Lehr- und Arbeitsbuch, Prüfungssimulationen.</p>
+                <p class="role">Meine Rolle: Konzept, Curriculum, Lernmaterial, Gestaltung</p>
+                <div class="chips"><span>Curriculum</span><span>E-Learning</span><span>UX-Konzept</span><span>Fachsprache</span></div>
+                <span class="more">Projekt ansehen →</span>
+              </div>
+            </a>
+            <a class="proj case flip" href="/arbeitsproben/eigenprojekte.html#livora">
+              <div class="stage" style="--stage:#f2e2da">
+                <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img loading="lazy" src="/assets/img/projekte/livora-hero.jpg" alt="Livora Soma and Sense: Startseite"></div>
+                <div class="phone"><img loading="lazy" src="/assets/img/projekte/livora-handy-sense.jpg" alt="Livora: Sense Sessions auf dem Smartphone"></div>
+              </div>
+              <div class="proj-info">
+                <span class="lab">Eigene Marke</span>
+                <h3>Livora</h3>
+                <p>Gesundheitsmarke für Online-Yoga und Mobility: Website, Angebots- und Preisseiten, App-Prototyp.</p>
+                <p class="role">Meine Rolle: Marke, Website, App-Prototyp, Inhalte</p>
+                <div class="chips"><span>Marke</span><span>Website</span><span>App-Prototyp</span><span>Content</span></div>
+                <span class="more">Projekt ansehen →</span>
+              </div>
+            </a>
+            <a class="proj case" href="/arbeitsproben/social-media.html#planner">
+              <div class="stage" style="--stage:#f1e4e9">
+                <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img loading="lazy" src="/assets/img/projekte/social-media-planner-entwurf.jpg" alt="Social Media Planner: Designentwurf"></div>
+              </div>
+              <div class="proj-info">
+                <span class="lab">App-Konzept · Prototyp</span>
+                <h3>Social Media Planner</h3>
+                <p>macOS-App für Selbstständige: Beiträge planen, Feed gestalten, Bildtexte mit einem lokalen KI-Assistenten.</p>
+                <p class="role">Meine Rolle: Idee, Konzept, Entwicklung</p>
+                <div class="chips"><span>macOS</span><span>KI-Assistent</span><span>Instagram</span><span>UX-Konzept</span></div>
+                <span class="more">Projekt ansehen →</span>
+              </div>
+            </a>
+            <a class="proj case flip" href="/arbeitsproben/eigenprojekte.html#dwadoma">
+              <div class="stage" style="--stage:#ece6dc">
+                <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img loading="lazy" src="/assets/img/projekte/dwadoma-karte.jpg" alt="DWA DOMA: interaktive Karte"></div>
+                <div class="phone"><img loading="lazy" src="/assets/img/projekte/dwadoma-interview-handy.jpg" alt="DWA DOMA: Interview auf dem Smartphone"></div>
+              </div>
+              <div class="proj-info">
+                <span class="lab">Konzept · Prototyp</span>
+                <h3>DWA DOMA</h3>
+                <p>Interaktiver Prototyp für Familiengeschichten mit Sprachaufnahmen, Familienrezepten und einer Karte.</p>
+                <p class="role">Meine Rolle: Konzept und Prototyp</p>
+                <div class="chips"><span>UX-Konzept</span><span>Storytelling</span><span>Datenvisualisierung</span></div>
+                <span class="more">Projekt ansehen →</span>
+              </div>
+            </a>
+            <a class="proj case" href="../arbeitsproben/digitale-rezeption.html">
+              <div class="stage" style="--stage:#d6e5da">
+                <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img loading="lazy" src="/assets/img/projekte/digitale-rezeption-gaestechat.webp" alt="Digitale Rezeption: KI-Gästechat auf der Website"></div>
+                <div class="phone"><img loading="lazy" src="/assets/img/projekte/digitale-rezeption-team-app.webp" alt="Digitale Rezeption: Team-App auf dem Smartphone"></div>
+              </div>
+              <div class="proj-info">
+                <span class="lab">Angebot / Konzept</span>
+                <h3>Digitale Rezeption</h3>
+                <p>Konzept für einen Freizeitbetrieb auf Bali. Ein KI-Chat beantwortet Gästefragen rund um die Uhr in ihrer Sprache. Eine digitale Zentrale bündelt Buchungen, Zahlungen und Kennzahlen. Die Team-App zeigt Chats und Kalender und meldet, wenn ein Gast Hilfe braucht.</p>
+                <p class="role">Meine Rolle: Konzept und inhaltliche Ausarbeitung</p>
+                <div class="chips"><span>KI-Assistent</span><span>Buchungssystem</span><span>Automatisierung</span><span>Freizeitbetrieb</span></div>
+                <span class="more">Konzept ansehen →</span>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="project-controls" role="group" aria-label="Projektauswahl">
+          <button type="button" aria-label="Vorheriges Projekt">←</button>
+          <div class="project-position">
+            <span aria-live="polite"></span>
+            <progress value="1" max="7" aria-label="Fortschritt der Projektpräsentation"></progress>
+          </div>
+          <button type="button" aria-label="Nächstes Projekt">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="ueber-mich" aria-labelledby="about-h">
+  <div class="wrap about">
+    <div class="about-img reveal"><img onerror="this.style.display='none'" src="/assets/img/nicole.jpg" alt="Nicole Schmidt" data-parallax="0.06" width="480" height="600"></div>
+    <div class="reveal d2">
+      <span class="kicker">Über mich</span>
+      <h2 id="about-h">Zuverlässig, weil ich es <em>gewohnt</em> bin.</h2>
+      <p class="lead" style="margin-top:20px">Ich bin Nicole Schmidt, staatlich anerkannte Physiotherapeutin aus Sulingen. Seit Jahren arbeite ich mit Menschen, die sich auf mich verlassen. Diese Sorgfalt bringe ich in Ihre Büroarbeit mit.</p>
+      <div class="counters">
+        <div><b data-count="8">0</b><span>Jahre Berufserfahrung mit Patienten und Kunden</span></div>
+        <div><b data-count="3">0</b><span>Sprachen: Deutsch, Englisch, Russisch</span></div>
+        <div><b data-count="5">0</b><span>eigene Website- und Digitalprojekte</span></div>
+      </div>
+      <div class="cv">
+        <div><small>seit 2026</small><span>Physiotherapeutin bei Point of Physio, dazu Website und Marketing der Praxis</span></div>
+        <div><small>seit 2025</small><span>Online-Dozentin für Deutsch und medizinische Fachsprache</span></div>
+        <div><small>2025</small><span>Recruiting: Kontakte gefunden, in der Kundenkartei gepflegt und nachgefasst</span></div>
+        <div><small>2020–2025</small><span>Selbstständige Physiotherapeutin mit eigener Organisation und Terminplanung</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="sand" aria-labelledby="tr-h" style="padding-top:110px">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Vertrauen</span>
+      <h2 id="tr-h">Ihre Daten. <em>Ihre Regeln.</em></h2>
+    </div>
+    <div class="tr-grid">
+      <div class="tr reveal d1"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg><h3>Vertraulich</h3><p>Was ich in Ihrem Betrieb sehe, bleibt dort. Auf Wunsch mit schriftlicher Vereinbarung.</p></div>
+      <div class="tr reveal d2"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Nur nötige Zugänge</h3><p>Ich arbeite in Ihren Programmen und nur mit den Rechten, die für die Aufgabe nötig sind.</p></div>
+      <div class="tr reveal d3"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10"/></svg><h3>Nichts ohne Freigabe</h3><p>Wichtige Nachrichten, Angebote und Rechnungen gehen erst raus, wenn Sie zugestimmt haben.</p></div>
+      <div class="tr reveal d4"><svg viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><h3>Persönlich erreichbar</h3><p>Sie haben eine feste Ansprechpartnerin, per Telefon, WhatsApp und E-Mail. Kein Callcenter.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- RATES -->
+<section id="honorar" class="dark" aria-labelledby="rate-h">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="kicker">Honorar</span>
+      <h2 id="rate-h">Faire Preise, <em>klar abgerechnet.</em></h2>
+      <p>Sie zahlen nur die Zeit, die tatsächlich anfällt. Mit Stundennachweis und ohne Mindestlaufzeit.</p>
+    </div>
+    <div class="rates">
+      <div class="rate reveal d1"><small>Büro und Organisation</small><b>40–45 €<span> / Std.</span></b><p>Für regelmäßige Aufgaben mit planbarem Umfang.</p><ul><li>E-Mails und Kundenanfragen</li><li>Termine und Anmeldungen</li><li>Angebote nachfassen</li><li>Lieferanten und Recherche</li></ul></div>
+      <div class="rate hl reveal d2"><small>Website und Kundenpost</small><b>45–55 €<span> / Std.</span></b><p>Wenn Ihr Auftritt nach außen aktuell und einladend sein soll.</p><ul><li>Website-Texte und Preise pflegen</li><li>Formulare und Buchung prüfen</li><li>Newsletter erstellen und testen</li></ul></div>
+      <div class="rate reveal d3"><small>Digitale Helfer</small><b>50–60 €<span> / Std.</span></b><p>Einrichtung, Test und Anleitung eines konkreten Ablaufs, nach vorheriger Absprache des Aufwands.</p><ul><li>Formular wird zur Aufgabenliste</li><li>Antwortentwürfe vorbereiten</li><li>Schriftliche Anleitung für Sie</li></ul></div>
+    </div>
+    <p class="rates-note reveal">Der Probeauftrag hat einen festen, vorher vereinbarten Rahmen. Ich arbeite als Freiberuflerin auf Rechnung oder im Rahmen eines Minijobs, komplett remote.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="fragen" aria-labelledby="faq-h">
+  <div class="wrap faq">
+    <div class="reveal">
+      <span class="kicker">Häufige Fragen</span>
+      <h2 id="faq-h">Gut zu <em>wissen.</em></h2>
+      <p class="lead" style="margin-top:20px">Ihre Frage ist nicht dabei? Rufen Sie mich gern an.</p>
+    </div>
+    <div class="reveal d2">
+      <details open><summary>Muss ich mich mit Technik auskennen?</summary><p>Nein. Ich arbeite mit den Programmen, die Sie schon nutzen, und erkläre alles in Ruhe und in verständlichen Worten. Wenn etwas neu eingerichtet wird, bekommen Sie eine kurze schriftliche Anleitung.</p></details>
+      <details><summary>Wie erreiche ich Sie?</summary><p>Unter 0173 3139411 per Telefon sowie per WhatsApp (Nachricht oder Anruf) und per E-Mail. Sie haben immer dieselbe Ansprechpartnerin. Feste Zeiten für Rückfragen stimmen wir zu Beginn gemeinsam ab.</p></details>
+      <details><summary>Muss ich mich lange binden?</summary><p>Nein. Wir beginnen mit einem kleinen Probeauftrag. Danach entscheiden Sie, ob und in welchem Umfang wir weitermachen. Pausieren oder Anpassen ist jederzeit möglich.</p></details>
+      <details><summary>Was ist mit Datenschutz?</summary><p>Ich bekomme nur die Zugänge, die ich für die Aufgabe brauche, und arbeite in Ihren Systemen. Auf Wunsch unterschreibe ich eine Vertraulichkeitsvereinbarung. Aus dem Gesundheitswesen bin ich den sorgsamen Umgang mit persönlichen Daten gewohnt.</p></details>
+      <details><summary>Wie rechnen Sie ab?</summary><p>Nach tatsächlich geleisteten Stunden mit einer nachvollziehbaren Aufstellung. Als Freiberuflerin stelle ich Ihnen eine Rechnung. Ein Minijob ist ebenfalls möglich.</p></details>
+      <details><summary>Für welche Betriebe arbeiten Sie?</summary><p>Für kleine, inhabergeführte Unternehmen: Handwerksbetriebe, Praxen, Studios, Fachgeschäfte, Dienstleister und Familienbetriebe, die Unterstützung im Büro brauchen, aber keine feste Bürokraft einstellen möchten.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontakt" aria-labelledby="kontakt-h" style="padding-top:20px">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div class="contact-grid">
+        <div>
+          <span class="kicker">Kontakt</span>
+          <h2 id="kontakt-h">Lassen Sie uns <em>sprechen.</em></h2>
+          <p style="margin-top:20px">Ein kurzes, kostenloses Gespräch genügt, um zu sehen, wie ich Sie entlasten kann. Rufen Sie an oder schreiben Sie mir, auch gern per WhatsApp. Ich melde mich innerhalb eines Werktags.</p>
+        </div>
+        <div class="cl">
+          <a class="main wa" href="https://wa.me/491733139411"><div><small>WhatsApp, Nachricht oder Anruf</small><span>0173 3139411</span></div><span>→</span></a>
+          <a href="tel:+491733139411"><div><small>Anrufen</small><span>0173 3139411</span></div><span>→</span></a>
+          <a href="mailto:schmidt.nicole5795@gmail.com?subject=Anfrage%20B%C3%BCrounterst%C3%BCtzung"><div><small>E-Mail</small><span>schmidt.nicole5795@gmail.com</span></div><span>→</span></a>
+          <a href="https://www.linkedin.com/in/nicole-schmidt-5ab2a5260/"><div><small>LinkedIn</small><span>Profil ansehen</span></div><span>→</span></a>
+          <a href="/assets/docs/Lebenslauf_Nicole_Schmidt_2026.pdf"><div><small>Lebenslauf</small><span>PDF herunterladen</span></div><span>→</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Nicole Schmidt · Virtuelle Assistenz · Sulingen, Niedersachsen</span>
+    <span><a href="/">Gesamtportfolio</a> · <a href="#top">Nach oben ↑</a></span>
+  </div>
+</footer>
+
+<script src="/assets/js/va-projects.js" defer></script>
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hdr = document.getElementById('hdr');
+  var bar = document.querySelector('.progress');
+  var par = [].slice.call(document.querySelectorAll('[data-parallax]'));
+  var steps = [].slice.call(document.querySelectorAll('.step'));
+  var stepsBox = document.getElementById('steps');
+  var fill = document.getElementById('procFill');
+  var ticking = false;
+
+  function onScroll(){
+    var y = window.scrollY, h = document.documentElement.scrollHeight - innerHeight;
+    hdr.classList.toggle('scrolled', y > 40);
+    bar.style.transform = 'scaleX(' + (h > 0 ? y / h : 0) + ')';
+    if(!reduce && innerWidth > 900){
+      par.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        var off = (r.top + r.height/2 - innerHeight/2) * parseFloat(el.dataset.parallax);
+        el.style.transform = 'translateY(' + (-off).toFixed(1) + 'px)' + (el.tagName === 'IMG' ? ' scale(1.12)' : '');
+      });
+    }
+    if(stepsBox){
+      var b = stepsBox.getBoundingClientRect();
+      var p = Math.min(1, Math.max(0, (innerHeight * .6 - b.top) / b.height));
+      fill.style.transform = 'scaleY(' + p + ')';
+      steps.forEach(function(s){ s.classList.toggle('on', s.getBoundingClientRect().top < innerHeight * .6); });
+    }
+    ticking = false;
+  }
+  window.addEventListener('scroll', function(){ if(!ticking){ requestAnimationFrame(onScroll); ticking = true; } }, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  // reveal
+  var els = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.15, rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  } else { els.forEach(function(el){ el.classList.add('in'); }); }
+
+  // counters
+  var counters = document.querySelectorAll('[data-count]');
+  function runCount(el){
+    var to = +el.dataset.count, t0 = null;
+    if(reduce){ el.textContent = to; return; }
+    function step(t){ if(!t0) t0 = t; var k = Math.min(1,(t - t0)/1400); el.textContent = Math.round(to * (1 - Math.pow(1-k,3))); if(k < 1) requestAnimationFrame(step); }
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window){
+    var co = new IntersectionObserver(function(en){ en.forEach(function(e){ if(e.isIntersecting){ runCount(e.target); co.unobserve(e.target); } }); }, {threshold:.6});
+    counters.forEach(function(c){ co.observe(c); });
+  } else { counters.forEach(function(c){ c.textContent = c.dataset.count; }); }
+
+  // before / after
+  var range = document.getElementById('baRange'), after = document.getElementById('baAfter'), handle = document.getElementById('baHandle');
+  function setBA(v){ after.style.clipPath = 'inset(0 0 0 ' + v + '%)'; handle.style.left = v + '%'; }
+  range.addEventListener('input', function(){ setBA(range.value); });
+  setBA(50);
+  if(!reduce && 'IntersectionObserver' in window){
+    var bo = new IntersectionObserver(function(en){
+      if(en[0].isIntersecting){
+        bo.disconnect(); var t0 = null;
+        (function anim(t){ if(!t0) t0 = t; var k = Math.min(1,(t - t0)/1600); var v = 50 + Math.sin(k * Math.PI * 1.5) * 32 * (1 - k); range.value = v; setBA(v); if(k < 1) requestAnimationFrame(anim); else { range.value = 50; setBA(50);} })(performance.now());
+      }
+    }, {threshold:.6});
+    bo.observe(document.getElementById('ba'));
+  }
+})();
+</script>
+</body>
+</html>
