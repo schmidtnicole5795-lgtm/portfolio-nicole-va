@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nicole Schmidt Virtuelle Assistenz</title>
+<title>Nicole Schmidt · Virtuelle Assistenz</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='40' fill='%232a2a28'/%3E%3Ccircle cx='100' cy='100' r='82' fill='none' stroke='%23bfb6a4' stroke-width='2'/%3E%3Ctext x='100' y='132' text-anchor='middle' font-family='Georgia%2Cserif' font-size='80' font-weight='700' letter-spacing='-8' fill='%23f5f3f0'%3ENS%3C/text%3E%3C/svg%3E">
 <meta name="claude:search" content="Website von Nicole Schmidt für virtuelle Assistenz bei kleinen, inhabergeführten Betrieben in Deutschland. Zeigt Leistungen, Kompetenzen, Ablauf, Projekte, Honorar und Kontakt, mit Scroll-Effekten in Nachtblau und Messing. Auch: VA-Portfolio, Bürodienstleistung, Landingpage.">
 <meta name="description" content="Virtuelle Assistenz für inhabergeführte Betriebe in Deutschland: E-Mails, Termine, Angebote nachfassen, Website und Kundenpost. Persönlich erreichbar, vertraulich, auf Stundenbasis.">
 <meta name="theme-color" content="#2a2a28">
@@ -407,13 +408,70 @@ footer a{color:var(--muted)}
 .calc-note{font-size:13px;color:#a39d92;margin:14px 0 0;line-height:1.5}
 .calc-plus{margin:24px 0 0;padding:16px 18px;border-radius:14px;background:var(--brass-soft);color:var(--ink);font-size:15px;line-height:1.5}
 @media (max-width:900px){.calc{grid-template-columns:1fr}.calc-out{position:static}}
+
+/* ── NS logo in header ── */
+.brand{flex-direction:row;align-items:center;gap:13px}
+.brand-logo{width:40px;height:40px;color:#fff;flex-shrink:0;transition:width .4s var(--ease),height .4s var(--ease)}
+header.scrolled .brand-logo{width:34px;height:34px}
+.brand-name{display:flex;flex-direction:column;line-height:1.1}
+.brand-name b{font-family:var(--serif);font-size:21px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#fff}
+.brand-name .brand-va{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass-2)}
+
+/* ── active nav ── */
+nav a.active{color:#fff}
+nav a.active::after{transform:scaleX(1)}
+
+/* ── script accent per section ── */
+.sec-script{display:block;font-family:var(--script);font-size:clamp(28px,4vw,46px);color:var(--brass);line-height:1.1;margin:4px 0 6px;pointer-events:none;user-select:none}
+.dark .sec-script{color:var(--brass-2)}
+.sand .sec-script{color:var(--brass)}
+
+/* ── intro topbar ── */
+.intro-topbar{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;z-index:3}
+.intro-counter{font-size:12px;font-weight:700;letter-spacing:.18em;color:#a39d92}
+.intro-nav-pills{display:flex;gap:5px}
+.intro-nav-pills a{color:#d9d4ca;text-decoration:none;font-size:12px;font-weight:600;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.07);letter-spacing:.04em;transition:background .3s;white-space:nowrap}
+.intro-nav-pills a.ip-active{background:rgba(255,255,255,.18);color:#fff}
+.intro-nav-pills a:hover{background:rgba(255,255,255,.15)}
+.intro-year{font-size:11px;letter-spacing:.18em;color:#a39d92;text-transform:uppercase;white-space:nowrap}
+@media(max-width:620px){.intro-nav-pills{display:none}.intro-year{display:none}}
+
+/* ── footer logo ── */
+.footer-brand{display:flex;align-items:center;gap:10px}
+.footer-logo{width:26px;height:26px;color:var(--muted);opacity:.6;flex-shrink:0}
+
+/* ── prose line-length cap ── */
+details p,.step p,.ba > div > p,.pain p{max-width:620px}
 </style>
 <noscript><style>#intro{display:none}</style></noscript>
 </head>
 <body id="top" class="introing">
 <div id="intro" role="dialog" aria-label="Portfolio Nicole Schmidt">
+  <div class="intro-topbar">
+    <span class="intro-counter">01 / 10</span>
+    <div class="intro-nav-pills" id="introNavPills">
+      <a class="ip-active" href="#top">Home</a>
+      <a href="#leistungen">Leistungen</a>
+      <a href="#projekte">Projekte</a>
+      <a href="#ueber-mich">Über mich</a>
+      <a href="#kontakt">Kontakt</a>
+    </div>
+    <span class="intro-year">VA · 2026</span>
+  </div>
   <div class="folder">
-    <div><svg class="mono" viewBox="0 0 200 200" role="img" aria-label="Monogramm NS"><circle cx="100" cy="100" r="92" fill="none" stroke="#bfb6a4" stroke-width="1.6"/><circle cx="100" cy="100" r="85" fill="none" stroke="#bfb6a4" stroke-width=".6"/><text x="100" y="126" text-anchor="middle" font-family="'Bodoni Moda','Playfair Display',serif" font-weight="500" font-size="84" letter-spacing="-8" fill="#f5f3f0">NS</text></svg></div>
+    <div>
+      <svg class="mono" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monogramm NS">
+        <defs>
+          <path id="mono-ring" d="M 110,20 a 90,90 0 1,1 0,0.001"/>
+        </defs>
+        <circle cx="110" cy="110" r="102" fill="none" stroke="#bfb6a4" stroke-width="1.5" opacity=".55"/>
+        <circle cx="110" cy="110" r="94"  fill="none" stroke="#bfb6a4" stroke-width=".6"  opacity=".3"/>
+        <text x="110" y="142" text-anchor="middle" font-family="'Bodoni Moda','Playfair Display',Georgia,serif" font-weight="500" font-size="90" letter-spacing="-10" fill="#f5f3f0">NS</text>
+        <text font-family="Manrope,Arial,sans-serif" font-size="10" letter-spacing="4.8" fill="#bfb6a4" opacity=".75">
+          <textPath href="#mono-ring" startOffset="6%">VIRTUELLE ASSISTENZ · NICOLE SCHMIDT ·</textPath>
+        </text>
+      </svg>
+    </div>
     <div><h2>Portfolio</h2><div class="scr">Nicole Schmidt</div></div>
     <div class="meta"><span>Virtuelle Assistenz</span><span>2026</span></div>
   </div>
@@ -425,7 +483,14 @@ footer a{color:var(--muted)}
 
 <header id="hdr">
   <div class="wrap bar">
-    <a class="brand" href="#top"><b>Nicole Schmidt</b><span>Virtuelle Assistenz</span></a>
+    <a class="brand" href="#top">
+      <svg class="brand-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <circle cx="100" cy="100" r="92" fill="none" stroke="currentColor" stroke-width="1.6" opacity=".6"/>
+        <circle cx="100" cy="100" r="84" fill="none" stroke="currentColor" stroke-width=".6" opacity=".3"/>
+        <text x="100" y="130" text-anchor="middle" font-family="'Bodoni Moda','Playfair Display',Georgia,serif" font-size="86" font-weight="500" letter-spacing="-10" fill="currentColor">NS</text>
+      </svg>
+      <span class="brand-name"><b>Nicole Schmidt</b><span class="brand-va">Virtuelle Assistenz</span></span>
+    </a>
     <nav aria-label="Hauptnavigation"><ul>
       <li><a href="#leistungen">Leistungen</a></li>
       <li><a href="#kompetenzen">Kompetenzen</a></li>
@@ -490,6 +555,7 @@ footer a{color:var(--muted)}
     <div class="sec-head reveal">
       <span class="kicker">Kommt Ihnen das bekannt vor?</span>
       <h2 id="pain-h">Ihr Betrieb läuft. <em>Der Schreibtisch</em> leider auch.</h2>
+      <span class="sec-script" aria-hidden="true">entlasten</span>
       <p>Sie haben Ihr Unternehmen über Jahre aufgebaut. Ihre Kundschaft schätzt Sie, weil Sie gute Arbeit machen. Doch die Büroarbeit wächst mit, und digitale Aufgaben kommen ständig dazu.</p>
     </div>
     <div class="pain-grid">
@@ -510,6 +576,7 @@ footer a{color:var(--muted)}
     <div class="sec-head reveal">
       <span class="kicker">Was ich übernehme</span>
       <h2 id="svc-h">Ihre Büroarbeit, <em>in guten Händen.</em></h2>
+      <span class="sec-script" aria-hidden="true">helfen</span>
       <p>Jede Aufgabe startet mit einem klar beschriebenen ersten Ergebnis. So sehen Sie nach kurzer Zeit, was Sie für Ihr Geld bekommen.</p>
     </div>
     <div class="svc-grid">
@@ -589,6 +656,7 @@ footer a{color:var(--muted)}
     <div class="sec-head reveal">
       <span class="kicker">Kompetenzen</span>
       <h2 id="sk-h">Alles, was eine gute <em>Assistenz</em> ausmacht.</h2>
+      <span class="sec-script" aria-hidden="true">Können</span>
       <p>Die typischen Aufgaben einer virtuellen Assistenz, verbunden mit dem, was ich aus Gesundheitswesen, Recruiting und Website-Projekten mitbringe.</p>
     </div>
     <div class="sk-grid">
@@ -850,6 +918,7 @@ footer a{color:var(--muted)}
     <div class="reveal d2">
       <span class="kicker">Über mich</span>
       <h2 id="about-h">Zuverlässig, weil ich es <em>gewohnt</em> bin.</h2>
+      <span class="sec-script" aria-hidden="true">verlässlich</span>
       <p class="lead" style="margin-top:20px">Ich bin Nicole Schmidt, staatlich anerkannte Physiotherapeutin aus Sulingen. Seit Jahren arbeite ich mit Menschen, die sich auf mich verlassen. Diese Sorgfalt bringe ich in Ihre Büroarbeit mit.</p>
       <div class="counters">
         <div><b data-count="8">0</b><span>Jahre Berufserfahrung mit Patienten und Kunden</span></div>
@@ -967,6 +1036,7 @@ footer a{color:var(--muted)}
         <div>
           <span class="kicker">Kontakt</span>
           <h2 id="kontakt-h">Lassen Sie uns <em>sprechen.</em></h2>
+          <span class="sec-script" aria-hidden="true">verbinden</span>
           <p style="margin-top:20px">Ein kurzes, kostenloses Gespräch genügt, um zu sehen, wie ich Sie entlasten kann. Rufen Sie an oder schreiben Sie mir, auch gern per WhatsApp. Ich melde mich innerhalb eines Werktags.</p>
         </div>
         <div class="cl">
@@ -985,7 +1055,13 @@ footer a{color:var(--muted)}
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Nicole Schmidt · Virtuelle Assistenz · Sulingen, Niedersachsen</span>
+    <span class="footer-brand">
+      <svg class="footer-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+        <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="2"/>
+        <text x="100" y="130" text-anchor="middle" font-family="'Bodoni Moda','Playfair Display',Georgia,serif" font-size="84" font-weight="500" letter-spacing="-10" fill="currentColor">NS</text>
+      </svg>
+      <span>© 2026 Nicole Schmidt · Virtuelle Assistenz · Sulingen, Niedersachsen</span>
+    </span>
     <span><a href="/">Gesamtportfolio</a> · <a href="#top">Nach oben ↑</a></span>
   </div>
 </footer>
@@ -999,6 +1075,8 @@ footer a{color:var(--muted)}
   if(!intro){ b.classList.remove('introing'); return; }
   if(seen || window.matchMedia('(prefers-reduced-motion: reduce)').matches){ intro.parentNode.removeChild(intro); b.classList.remove('introing'); intro=null; return; }
   document.getElementById('introSkip').addEventListener('click',done);
+  var pills = document.querySelectorAll('#introNavPills a');
+  pills.forEach(function(a){ a.addEventListener('click',done); });
   setTimeout(done,3200);
   // directional reveals
   document.addEventListener('DOMContentLoaded',function(){});
@@ -1163,6 +1241,20 @@ footer a{color:var(--muted)}
     var co = new IntersectionObserver(function(en){ en.forEach(function(e){ if(e.isIntersecting){ runCount(e.target); co.unobserve(e.target); } }); }, {threshold:.6});
     counters.forEach(function(c){ co.observe(c); });
   } else { counters.forEach(function(c){ c.textContent = c.dataset.count; }); }
+
+  // active nav
+  var navLinks2 = document.querySelectorAll('nav a[href^="#"]');
+  if(navLinks2.length && 'IntersectionObserver' in window){
+    var navIo = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(e.isIntersecting){
+          var id = e.target.id;
+          navLinks2.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href')==='#'+id); });
+        }
+      });
+    },{threshold:0.35,rootMargin:'-80px 0px -40% 0px'});
+    document.querySelectorAll('section[id]').forEach(function(s){ navIo.observe(s); });
+  }
 
   // before / after
   var range = document.getElementById('baRange'), after = document.getElementById('baAfter'), handle = document.getElementById('baHandle');
