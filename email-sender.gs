@@ -176,35 +176,31 @@ a{text-decoration:none}
     </td>
   </tr>
 
-  <!-- HERO -->
+  <!-- HERO IMAGE -->
   <tr>
-    <td style="background:#1e1c18;padding:0">
-      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
-        <tr>
-          <td style="padding:40px 0 44px 44px;vertical-align:middle" class="pad-sm">
-            <div style="height:1px;background:linear-gradient(to right,#8b7055,transparent);margin-bottom:28px"></div>
-            <p style="margin:0 0 14px;font-family:'Manrope',Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#8b7055">Persönliche Anfrage</p>
-            <h1 class="hero-h" style="margin:0 0 18px;font-family:'Cormorant Garamond',Georgia,serif;font-size:38px;font-weight:600;line-height:1.12;color:#f7f4ef">
-              Weniger Bürostress.<br>
-              <em style="font-style:italic;color:#c4aa8a">Mehr Zeit für {{Betrieb}}.</em>
-            </h1>
-            <p style="margin:0 0 26px;font-family:'Manrope',Arial,sans-serif;font-size:13px;line-height:1.75;color:rgba(232,221,209,.78)">
-              Ich übernehme Ihre Büroaufgaben verlässlich und vertraulich, stundenweise auf Rechnung, ohne Vertragsbindung.
-            </p>
-            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
-              <tr>
-                <td style="background:#8b7055;border-radius:7px">
-                  <a href="https://nicoleschmidt-va.netlify.app/#kontakt" style="display:inline-block;padding:12px 22px;font-family:'Manrope',Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff">Gespräch vereinbaren</a>
-                </td>
-              </tr>
-            </table>
-          </td>
-          <td class="portrait-cell" style="vertical-align:bottom;width:180px;padding:0" align="right">
-            <img src="https://nicoleschmidt-va.netlify.app/assets/img/nicole-hero.jpg"
-                 alt="Nicole Schmidt" width="180" height="240"
-                 style="width:180px;height:240px;object-fit:cover;object-position:center top;display:block;border-radius:0 0 12px 0;opacity:.95">
-          </td>
-        </tr>
+    <td style="padding:0;line-height:0;font-size:0">
+      <img src="https://nicoleschmidt-va.netlify.app/assets/img/nicole-editorial.jpg"
+           alt="Nicole Schmidt – Virtuelle Assistenz" width="600"
+           style="width:100%;max-width:600px;height:460px;object-fit:cover;object-position:center 18%;display:block">
+    </td>
+  </tr>
+
+  <!-- HERO TEXT -->
+  <tr>
+    <td style="background:#1e1c18;padding:40px 44px 44px" class="pad-sm">
+      <div style="height:1px;background:linear-gradient(to right,transparent,#8b7055,transparent);margin-bottom:30px"></div>
+      <p style="margin:0 0 14px;font-family:'Manrope',Arial,sans-serif;font-size:10px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#8b7055">Persönliche Anfrage</p>
+      <h1 class="hero-h" style="margin:0 0 20px;font-family:'Cormorant Garamond',Georgia,serif;font-size:40px;font-weight:600;line-height:1.1;color:#f7f4ef">
+        Weniger Bürostress.<br>
+        <em style="font-style:italic;color:#c4aa8a">Mehr Zeit für {{Betrieb}}.</em>
+      </h1>
+      <p style="margin:0 0 28px;font-family:'Manrope',Arial,sans-serif;font-size:13px;line-height:1.8;color:rgba(232,221,209,.75)">
+        Ich übernehme Ihre Büroaufgaben verlässlich und vertraulich, stundenweise auf Rechnung, ohne Vertragsbindung.
+      </p>
+      <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+        <tr><td style="background:#8b7055;border-radius:7px">
+          <a href="https://nicoleschmidt-va.netlify.app/#kontakt" style="display:inline-block;padding:13px 26px;font-family:'Manrope',Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff">Gespräch vereinbaren</a>
+        </td></tr>
       </table>
     </td>
   </tr>
