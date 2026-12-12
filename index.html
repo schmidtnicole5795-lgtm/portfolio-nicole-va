@@ -13,10 +13,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,600;1,6..96,400;1,6..96,500&family=Cormorant+Garamond:ital,wght@1,500&family=Manrope:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#2a2a28; --navy-2:#34332f; --navy-3:#47443d;
-  --ivory:#f5f3f0; --paper:#fbfaf8; --sand:#e7e4e2;
-  --brass:#7c6f5d; --brass-2:#bfb6a4; --brass-soft:#ece7e0;
-  --ink:#232321; --muted:#5f5b53; --line:#dcd6cc; --line-dark:#4a4741;
+  --navy:#1e1c18; --navy-2:#272420; --navy-3:#3a3630;
+  --ivory:#f7f4ef; --paper:#faf8f4; --sand:#e8ddd1;
+  --brass:#8b7055; --brass-2:#c4aa8a; --brass-soft:#ede4d8;
+  --ink:#1e1c18; --muted:#6b5f52; --line:#ddd3c5; --line-dark:#49443b;
   --serif:"Bodoni Moda", "Playfair Display", "Times New Roman", serif; --script:"Pinyon Script","Snell Roundhand",cursive;
   --sans:"Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
   --max:1180px; --r:18px;
@@ -66,40 +66,49 @@ nav a:hover{color:#fff}nav a:hover::after{transform:scaleX(1)}
 @media (max-width:1220px){nav{display:none}}
 @media (max-width:560px){.tel span{display:none}.btn-sm{display:none}}
 
-/* hero */
-.hero{position:relative;min-height:100vh;background:var(--navy);color:#fff;overflow:hidden;display:flex;align-items:center;padding:140px 0 90px}
-.hero::before{content:"";position:absolute;inset:0;background:
-  radial-gradient(900px 520px at 85% 15%,rgba(124,111,93,.22),transparent 60%),
-  radial-gradient(700px 500px at 0% 100%,rgba(71,68,61,.9),transparent 70%)}
-.hero::after{content:"VA";position:absolute;right:-2%;bottom:-8%;font-family:var(--serif);font-size:clamp(240px,38vw,480px);font-weight:500;letter-spacing:-.05em;color:rgba(191,182,164,.04);line-height:1;pointer-events:none;user-select:none;z-index:0}
-.hero .grain{position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.25fr .9fr;gap:64px;align-items:center}
-.hero h1{font-size:clamp(44px,7vw,92px);margin:8px 0 26px}
+/* hero — editorial overlay style (Camila Hayes ref) */
+.hero{position:relative;min-height:100vh;background:var(--navy);color:#fff;overflow:hidden;display:flex;align-items:stretch;padding:0}
+.hero-editorial{position:relative;width:100%;display:grid;grid-template-columns:1fr 1fr;min-height:100vh}
+.hero-left{position:relative;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:clamp(100px,12vh,160px) clamp(24px,5vw,80px) clamp(60px,8vh,100px);background:var(--navy)}
+.hero-left::after{content:"";position:absolute;right:0;top:0;bottom:0;width:1px;background:linear-gradient(transparent,rgba(196,170,138,.35),transparent)}
+.hero-ns-bg{position:absolute;left:-5%;top:50%;transform:translateY(-50%);font-family:var(--serif);font-size:clamp(220px,30vw,380px);font-weight:500;letter-spacing:-.06em;color:rgba(196,170,138,.04);line-height:1;pointer-events:none;user-select:none;white-space:nowrap}
+.hero-label{font-size:11px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--brass-2);margin-bottom:clamp(16px,2.5vh,28px);display:block}
+.hero h1{font-size:clamp(52px,7.5vw,108px);line-height:.88;letter-spacing:-.03em;margin:0 0 clamp(20px,3vh,36px);font-weight:500}
 .hero h1 .line{display:block;overflow:hidden}
 .hero h1 .line>span{display:inline-block;transform:translateY(110%);animation:rise 1.2s var(--ease) forwards}
-.hero h1 .line:nth-child(2)>span{animation-delay:.15s}
-.hero h1 .line:nth-child(3)>span{animation-delay:.3s}
-.hero h1 .line:nth-child(4)>span{animation-delay:.45s}
+.hero h1 .line:nth-child(2)>span{animation-delay:.18s}
 @keyframes rise{to{transform:none}}
-.hero .lead{color:#d9d4ca;font-size:21px}
+.hero .lead{color:rgba(247,244,239,.7);font-size:clamp(16px,1.4vw,19px);max-width:460px;line-height:1.6}
 .hero .fade{opacity:0;transform:translateY(18px);animation:fadeup 1s .5s var(--ease) forwards}
 .hero .fade.d2{animation-delay:.7s}.hero .fade.d3{animation-delay:.9s}
 @keyframes fadeup{to{opacity:1;transform:none}}
-.ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
-.trust{display:flex;flex-wrap:wrap;gap:12px 26px;margin-top:40px;padding-top:26px;border-top:1px solid var(--line-dark);font-size:15px;color:#d9d4ca}
-.trust span{display:flex;align-items:center;gap:8px}
-.trust span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--brass-2)}
-.portrait-wrap{position:relative;justify-self:end;width:100%;max-width:420px}
-.portrait-frame{position:relative;border-radius:220px 220px 22px 22px;overflow:hidden;aspect-ratio:4/5;background:linear-gradient(160deg,var(--navy-3),var(--navy-2));border:1px solid rgba(191,182,164,.35);will-change:transform}
-.portrait-frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.08)}
-.portrait-ring{position:absolute;inset:-18px;border-radius:240px 240px 30px 30px;border:1px solid rgba(191,182,164,.25);pointer-events:none}
-.badge{position:absolute;left:-36px;bottom:42px;background:var(--paper);color:var(--ink);border-radius:16px;padding:16px 20px;box-shadow:0 24px 50px rgba(0,0,0,.28);max-width:250px;font-size:14px;line-height:1.45}
-.badge b{display:block;font-family:var(--serif);font-size:22px;font-weight:600}
-.badge .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3d9a6b;margin-right:6px;box-shadow:0 0 0 4px rgba(61,154,107,.18)}
-.scrollcue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:#a39d92}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(24px,3vh,36px)}
+.trust{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:clamp(22px,3vh,34px);padding-top:20px;border-top:1px solid rgba(196,170,138,.2);font-size:14px;color:rgba(247,244,239,.6)}
+.trust span{display:flex;align-items:center;gap:7px}
+.trust span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--brass-2)}
+.hero-right{position:relative;overflow:hidden}
+.hero-photo-fill{position:absolute;inset:0}
+.hero-photo-fill img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.hero-photo-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(30,28,24,.65) 0%,rgba(30,28,24,.15) 55%,transparent 100%),linear-gradient(to top,rgba(30,28,24,.75) 0%,transparent 55%)}
+.hero-overlap{position:absolute;left:-12%;right:0;bottom:clamp(28px,5vh,56px);z-index:3;padding:0 clamp(20px,3vw,36px)}
+.hero-overlap-name{font-family:var(--serif);font-size:clamp(28px,3.8vw,52px);font-weight:500;color:#fff;letter-spacing:.02em;line-height:1.15;text-shadow:0 2px 24px rgba(30,28,24,.7)}
+.hero-overlap-sub{font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--brass-2);margin-top:7px;display:block;text-shadow:0 1px 8px rgba(30,28,24,.9)}
+.badge{position:absolute;right:clamp(16px,3vw,32px);top:clamp(100px,14vh,160px);background:rgba(250,248,244,.95);color:var(--ink);border-radius:14px;padding:14px 18px;box-shadow:0 20px 44px rgba(0,0,0,.22);max-width:210px;font-size:13px;line-height:1.45;z-index:4;backdrop-filter:blur(8px)}
+.badge b{display:block;font-family:var(--serif);font-size:19px;font-weight:600}
+.badge .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#3d9a6b;margin-right:5px;box-shadow:0 0 0 3px rgba(61,154,107,.18)}
+.scrollcue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(196,170,138,.7);z-index:5}
 .scrollcue i{width:1px;height:44px;background:linear-gradient(var(--brass-2),transparent);animation:cue 2s infinite}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media (max-width:900px){.hero-grid{grid-template-columns:1fr;gap:48px}.portrait-wrap{justify-self:start;max-width:320px;margin-left:18px}.badge{left:-10px;bottom:24px}.scrollcue{display:none}}
+.portrait-wrap,.portrait-frame,.portrait-ring{display:none}
+.hero .grain{display:none}
+.hero-grid{display:contents}
+@media(max-width:900px){
+  .hero-editorial{grid-template-columns:1fr}
+  .hero-left{padding:clamp(90px,12vh,120px) 24px clamp(40px,6vh,60px);min-height:60vh}
+  .hero-right{min-height:55vh}
+  .hero-overlap{left:0}
+  .badge{right:16px;top:clamp(80px,10vh,120px);max-width:180px}
+}
 
 /* marquee */
 .marquee{background:#1a1917;color:var(--brass-2);overflow:hidden;padding:20px 0;white-space:nowrap;border-top:1px solid rgba(191,182,164,.12);border-bottom:1px solid rgba(191,182,164,.12)}
@@ -540,39 +549,42 @@ details p,.step p,.ba > div > p,.pain p{max-width:620px}
 
 <main id="inhalt">
 
-<!-- HERO -->
+<!-- HERO — editorial split (Camila Hayes style) -->
 <div class="hero">
-  <div class="grain"></div>
-  <div class="wrap hero-grid">
-    <div>
-      <span class="kicker fade">Für inhabergeführte Betriebe in Deutschland</span>
+  <div class="hero-editorial">
+    <!-- LEFT: dark panel with text -->
+    <div class="hero-left">
+      <span class="hero-ns-bg" aria-hidden="true">NS</span>
+      <span class="hero-label fade">Virtuelle Assistenz · 2026</span>
       <h1>
         <span class="line"><span>Sie führen</span></span>
         <span class="line"><span>Ihren Betrieb.</span></span>
-        <span class="line"><span><em>Ich halte Ihnen</em></span></span>
-        <span class="line"><span><em>den Rücken frei.</em></span></span>
       </h1>
-      <p class="lead fade d2">Lästige Büroarbeit und Buchhaltung kosten Sie täglich wertvolle Zeit, die Ihren Kunden fehlt. Ich übernehme das, verlässlich und vertraulich, damit Sie sich voll auf Ihr Geschäft konzentrieren können.</p>
+      <p class="lead fade d2">Lästige Büroarbeit und Buchhaltung kosten Sie täglich wertvolle Zeit. Ich übernehme das — verlässlich und vertraulich, damit Sie sich voll auf Ihr Geschäft konzentrieren können.</p>
       <div class="ctas fade d3">
         <a class="btn btn-gold" href="#kontakt">Kostenloses Kennenlerngespräch</a>
         <a class="btn btn-line" href="#leistungen">Was ich übernehme</a>
       </div>
       <div class="trust fade d3">
-        <span>Persönlich erreichbar, auch per WhatsApp und Anruf</span>
-        <span>Keine lange Vertragsbindung</span>
-        <span>Abrechnung nach Stunden</span>
-        <span>Vertraulich und DSGVO-bewusst</span>
+        <span>Persönlich erreichbar</span>
+        <span>Keine Vertragsbindung</span>
+        <span>Stundenweise abrechenbar</span>
+        <span>DSGVO-bewusst</span>
       </div>
     </div>
-    <div class="portrait-wrap fade d2">
-      <div class="portrait-ring"></div>
-      <div class="portrait-frame reveal clip" data-parallax="0.08">
-        <img src="assets/img/nicole.jpg" alt="Porträt von Nicole Schmidt" width="480" height="600">
+    <!-- RIGHT: editorial photo + overlapping text -->
+    <div class="hero-right">
+      <div class="hero-photo-fill">
+        <img src="assets/img/nicole-chaos.jpg" alt="Nicole Schmidt, Virtuelle Assistenz" width="920" height="1200">
       </div>
-      <div class="badge"><span class="dot"></span><b>Nicole Schmidt</b>Ihre feste Ansprechpartnerin, Deutsch, Englisch und Russisch</div>
+      <div class="badge fade"><span class="dot"></span><b>Nicole Schmidt</b>Deutsch · Englisch · Russisch</div>
+      <div class="hero-overlap fade d2">
+        <span class="hero-overlap-name">Nicole Schmidt</span>
+        <span class="hero-overlap-sub">Virtuelle Assistenz · Sulingen, Niedersachsen</span>
+      </div>
     </div>
   </div>
-  <div class="scrollcue">Weiter<i></i></div>
+  <div class="scrollcue" aria-hidden="true">Weiter<i></i></div>
 </div>
 
 <div class="marquee" aria-hidden="true"><div class="marquee-track">
@@ -599,8 +611,8 @@ details p,.step p,.ba > div > p,.pain p{max-width:620px}
         <div class=”pain-item reveal rr”><span class=”pain-num”>06</span><div class=”pain-content”><h3>Beschaffung kostet zu viel Zeit</h3><p>Angebote einholen, Lieferanten vergleichen: immer wichtig, nie dringend genug.</p></div></div>
       </div>
       <aside class=”pain-photo reveal rr” aria-hidden=”true”>
-        <img src=”assets/img/nicole-tablet.jpg” alt=”” loading=”lazy” width=”320” height=”426”>
-        <p class=”pain-photo-caption”>Nicole Schmidt · VA</p>
+        <img src=”assets/img/nicole-chaos.jpg” alt=”” loading=”lazy” width=”320” height=”426”>
+        <p class=”pain-photo-caption”>Klingt das bekannt?</p>
       </aside>
     </div>
   </div>
