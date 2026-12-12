@@ -251,6 +251,30 @@ body.introing{overflow:hidden}
 .proj-intro{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
 .proj-intro .sec-head{margin-bottom:0}
 .proj-note{font-size:14px;color:#a39d92;max-width:360px}
+
+/* ── Projekte: helle Palette, kein stage-Farbchaos ── */
+.proj-light{background:var(--sand)}
+.proj-light .kicker{color:var(--brass)}
+.proj-light .sec-head h2{color:var(--ink)}
+.proj-light .sec-head p,.proj-light .proj-note{color:var(--muted)}
+.proj-light .proj{background:var(--paper);border-color:var(--line);color:var(--ink);box-shadow:0 4px 24px rgba(42,42,40,.07)}
+.proj-light .proj:hover{box-shadow:0 20px 56px rgba(42,42,40,.13)}
+.proj-light .proj.feature{background:var(--paper)}
+.proj-light .proj .stage{background:var(--ivory)}
+.proj-light .proj .lab{color:var(--brass)}
+.proj-light .proj h3{color:var(--ink)}
+.proj-light .proj p{color:var(--muted)}
+.proj-light .proj .role{color:var(--muted);font-size:14px}
+.proj-light .proj .more{color:var(--brass)}
+.proj-light .chips span{border-color:var(--line);color:var(--brass)}
+.proj-light .chips .wa{background:#1f8f55;color:#fff;border-color:#1f8f55}
+.proj-light .project-controls button{background:var(--ivory);border-color:var(--line);color:var(--brass)}
+.proj-light .project-controls button:hover{border-color:var(--brass)}
+.proj-light .project-position{color:var(--muted)}
+.proj-light progress{background:var(--line)!important}
+.proj-light progress::-webkit-progress-bar{background:var(--line)}
+.proj-light progress::-webkit-progress-value{background:var(--brass)}
+.proj-light progress::-moz-progress-bar{background:var(--brass)}
 .proj-grid{display:grid;gap:32px}
 .proj{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border:1px solid var(--line-dark);border-radius:28px;overflow:hidden;background:var(--navy-2);text-decoration:none;color:#fff;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
 .proj:hover{transform:translateY(-4px);box-shadow:0 20px 48px rgba(0,0,0,.28)}
@@ -897,7 +921,7 @@ details p,.step p,.ba > div > p,.pain p{max-width:620px}
 </section>
 
 <!-- PROJECTS -->
-<section id="projekte" class="dark" aria-labelledby="proj-h">
+<section id="projekte" class="proj-light" aria-labelledby="proj-h">
   <div class="wrap">
     <div class="proj-intro">
       <div class="sec-head reveal">
