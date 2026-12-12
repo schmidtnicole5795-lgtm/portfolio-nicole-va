@@ -43,13 +43,14 @@ em{font-style:italic;color:var(--brass)}
 
 /* header */
 header{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(42,42,40,.97);backdrop-filter:blur(10px);border-bottom:1px solid rgba(191,182,164,.22);transition:background .4s var(--ease),box-shadow .4s,height .4s}
-header .bar{display:flex;align-items:center;justify-content:space-between;height:84px;transition:height .4s var(--ease)}
+header .bar{display:grid;grid-template-columns:auto 1fr auto;align-items:center;height:84px;transition:height .4s var(--ease)}
 header.scrolled{background:rgba(42,42,40,.94);backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,.18)}
 header.scrolled .bar{height:66px}
 .brand{text-decoration:none;color:#fff;display:flex;flex-direction:column;line-height:1.1}
 .brand b{font-family:var(--serif);font-size:23px;font-weight:500;letter-spacing:.04em;white-space:nowrap}
 .brand span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass-2)}
-nav ul{display:flex;gap:24px;white-space:nowrap;list-style:none;margin:0;padding:0}
+nav{display:flex;justify-content:center}
+nav ul{display:flex;gap:30px;white-space:nowrap;list-style:none;margin:0;padding:0}
 nav a{text-decoration:none;color:#e3dfd7;font-size:15px;font-weight:500;position:relative}
 nav a::after{content:"";position:absolute;left:0;bottom:-6px;height:1px;width:100%;background:var(--brass-2);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
 nav a:hover{color:#fff}nav a:hover::after{transform:scaleX(1)}
@@ -90,7 +91,7 @@ nav a:hover{color:#fff}nav a:hover::after{transform:scaleX(1)}
 .hero-photo-fill{position:absolute;inset:0}
 .hero-photo-fill img{width:100%;height:100%;object-fit:cover;object-position:center top}
 .hero-photo-fill::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,rgba(30,28,24,.65) 0%,rgba(30,28,24,.15) 55%,transparent 100%),linear-gradient(to top,rgba(30,28,24,.75) 0%,transparent 55%)}
-.hero-overlap{position:absolute;left:-12%;right:0;bottom:clamp(28px,5vh,56px);z-index:3;padding:0 clamp(20px,3vw,36px)}
+.hero-overlap{position:absolute;left:0;right:0;bottom:clamp(28px,5vh,56px);z-index:5;padding:0 clamp(20px,3vw,36px)}
 .hero-overlap-name{font-family:var(--serif);font-size:clamp(28px,3.8vw,52px);font-weight:500;color:#fff;letter-spacing:.02em;line-height:1.15;text-shadow:0 2px 24px rgba(30,28,24,.7)}
 .hero-overlap-sub{font-size:11px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--brass-2);margin-top:7px;display:block;text-shadow:0 1px 8px rgba(30,28,24,.9)}
 .badge{position:absolute;right:clamp(16px,3vw,32px);top:clamp(100px,14vh,160px);background:rgba(250,248,244,.95);color:var(--ink);border-radius:14px;padding:14px 18px;box-shadow:0 20px 44px rgba(0,0,0,.22);max-width:210px;font-size:13px;line-height:1.45;z-index:4;backdrop-filter:blur(8px)}
@@ -453,22 +454,30 @@ nav a.active::after{transform:scaleX(1)}
 /* ── prose line-length cap ── */
 details p,.step p,.ba > div > p,.pain p{max-width:620px}
 
-/* ── editorial pain list ── */
-.pain-layout{display:grid;grid-template-columns:1fr 320px;gap:64px;align-items:start}
-.pain-list{margin-top:16px}
-.pain-item{display:grid;grid-template-columns:60px 1fr;gap:28px;padding:32px 0;border-top:1px solid var(--line);align-items:start;transition:padding-left .5s var(--ease),border-color .4s}
-.pain-item:last-child{border-bottom:1px solid var(--line)}
-.pain-item:hover{padding-left:10px;border-color:var(--brass)}
-.pain-num{font-family:var(--serif);font-size:44px;font-weight:400;color:var(--brass);line-height:1;opacity:.28;transition:opacity .4s var(--ease)}
-.pain-item:hover .pain-num{opacity:.85}
-.pain-content h3{font-family:var(--serif);font-size:clamp(20px,2.2vw,27px);font-weight:500;margin-bottom:6px;line-height:1.15}
-.pain-content p{margin:0;color:var(--muted);font-size:16.5px;max-width:560px}
-/* editorial photo panel next to pain list */
+/* ── editorial pain list — Timeline + Icons ── */
+.pain-layout{display:grid;grid-template-columns:1fr 300px;gap:64px;align-items:start}
+.pain-list{margin-top:16px;position:relative}
+.pain-list::before{content:"";position:absolute;left:27px;top:30px;bottom:30px;width:1px;background:linear-gradient(to bottom,transparent,var(--line) 8%,var(--line) 92%,transparent);pointer-events:none;z-index:0}
+.pain-item{display:grid;grid-template-columns:56px 56px 1fr;gap:0 20px;padding:26px 0;border-bottom:1px solid var(--line);align-items:center;transition:padding-left .4s var(--ease),border-color .4s;cursor:default;position:relative}
+.pain-item:first-child{border-top:1px solid var(--line)}
+.pain-item:hover{padding-left:10px;border-color:var(--brass-2)}
+/* Circle number badge */
+.pain-num{width:56px;height:56px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-family:var(--serif);font-size:15px;font-weight:600;color:var(--brass);background:var(--paper);transition:border-color .4s,background .4s,color .4s;position:relative;z-index:1;flex-shrink:0}
+.pain-item:hover .pain-num{background:var(--brass);color:#fff;border-color:var(--brass)}
+/* Icon box */
+.pain-icon{width:56px;height:56px;border-radius:14px;border:1px solid var(--line);background:var(--ivory);display:grid;place-items:center;transition:border-color .4s,background .4s;flex-shrink:0}
+.pain-icon svg{width:22px;height:22px;stroke:var(--brass);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .4s}
+.pain-item:hover .pain-icon{background:var(--brass-soft);border-color:var(--brass-2)}
+/* Content */
+.pain-content{padding-top:0}
+.pain-content h3{font-family:var(--serif);font-size:clamp(18px,2vw,23px);font-weight:500;margin-bottom:5px;line-height:1.15}
+.pain-content p{margin:0;color:var(--muted);font-size:16px;max-width:520px}
+/* photo panel */
 .pain-photo{position:sticky;top:120px;border-radius:20px;overflow:hidden;aspect-ratio:3/4;background:var(--sand)}
 .pain-photo img{width:100%;height:100%;object-fit:cover;object-position:center top}
 .pain-photo-caption{margin-top:14px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--brass);font-weight:700;text-align:center}
 @media(max-width:900px){.pain-layout{grid-template-columns:1fr}.pain-photo{display:none}}
-@media(max-width:600px){.pain-item{grid-template-columns:44px 1fr;gap:14px;padding:26px 0}.pain-num{font-size:34px}}
+@media(max-width:600px){.pain-item{grid-template-columns:44px 44px 1fr;gap:0 12px;padding:20px 0}.pain-num,.pain-icon{width:44px;height:44px}.pain-list::before{left:21px}}
 
 /* ── editorial statement section — Ref 01 style ── */
 .stmt-sec{background:#111110;padding:clamp(90px,12vw,160px) 0;overflow:hidden;position:relative}
@@ -496,6 +505,35 @@ details p,.step p,.ba > div > p,.pain p{max-width:620px}
 .ns-display-text{display:flex;flex-direction:column;gap:2px}
 .ns-display-text strong{font-family:var(--serif);font-size:clamp(18px,2vw,24px);font-weight:500;letter-spacing:.05em;color:var(--ink)}
 .ns-display-text span{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);font-weight:700}
+
+/* ── Elevator editorial section ── */
+.elev-sec{background:var(--navy);overflow:hidden;padding:0}
+.elev-inner{position:relative;max-height:88vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.elev-photo{width:100%;min-height:55vh;object-fit:cover;object-position:center;display:block;filter:brightness(.72) contrast(1.08)}
+.elev-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.5vh,16px);background:linear-gradient(to bottom,rgba(30,28,24,.18),rgba(30,28,24,.55))}
+.elev-logo{width:clamp(80px,10vw,120px);height:auto;filter:invert(1);mix-blend-mode:screen;opacity:.95}
+.elev-name{font-family:var(--serif);font-size:clamp(22px,3.5vw,46px);color:#fff;letter-spacing:.12em;margin:0;text-align:center;text-shadow:0 2px 32px rgba(0,0,0,.55)}
+.elev-sub{font-size:11px;font-weight:700;letter-spacing:.35em;text-transform:uppercase;color:var(--brass-2);text-shadow:0 1px 10px rgba(0,0,0,.8);text-align:center}
+
+/* ── Laptop-Heel Glass Section ── */
+.laptop-sec{position:relative;overflow:hidden;min-height:68vh;display:flex;align-items:center;padding:clamp(70px,10vw,120px) 0}
+.laptop-bg{position:absolute;inset:0}
+.laptop-bg img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:brightness(.52) saturate(.85)}
+.laptop-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(30,28,24,.7) 0%,rgba(30,28,24,.18) 100%)}
+.laptop-glass{position:relative;z-index:2;background:rgba(250,248,244,.07);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(250,248,244,.16);border-radius:28px;padding:clamp(32px,5vw,56px);max-width:490px;color:#fff}
+.laptop-glass-logo{width:clamp(50px,6vw,70px);height:auto;filter:invert(1);mix-blend-mode:screen;opacity:.85;margin-bottom:clamp(12px,1.8vw,20px)}
+.laptop-glass h2{color:#fff;font-size:clamp(32px,4.2vw,54px);margin-bottom:clamp(12px,1.8vw,20px);line-height:1.05}
+.laptop-glass p{color:rgba(247,244,239,.72);font-size:17px;margin:0 0 clamp(16px,2.5vw,26px);max-width:360px}
+
+/* ── Apple device mockups ── */
+.proj .browser{background:#111;border-radius:12px 12px 0 0;box-shadow:0 0 0 1px #3a3a3a,0 0 0 2px #282828,0 40px 80px -20px rgba(0,0,0,.7);overflow:hidden}
+.proj .bar{height:30px;background:linear-gradient(to bottom,#2d2d2d,#222);display:flex;align-items:center;justify-content:center;position:relative;gap:0}
+.proj .bar i{display:none}
+.proj .bar::before{content:"";width:7px;height:7px;border-radius:50%;background:#1a1a1a;border:1px solid #333;position:absolute}
+.proj .phone{background:linear-gradient(160deg,#2e2e2e,#1a1a1a);border-radius:30px;padding:3px;box-shadow:0 0 0 1px rgba(255,255,255,.07) inset,0 0 0 1px #0a0a0a,0 30px 60px rgba(0,0,0,.8)}
+.proj .phone-inner{background:#0a0a0a;border-radius:27px;overflow:hidden;position:relative}
+.proj .phone-inner::before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:38%;height:10px;background:#0a0a0a;border-radius:999px;z-index:3;box-shadow:0 0 0 2px #111}
+.proj .phone img{width:100%;aspect-ratio:9/19.5;object-fit:cover;object-position:top;display:block;border-radius:0}
 </style>
 <noscript><style>#intro{display:none}</style></noscript>
 </head>
@@ -603,12 +641,12 @@ details p,.step p,.ba > div > p,.pain p{max-width:620px}
     </div>
     <div class=”pain-layout”>
       <div class=”pain-list”>
-        <div class=”pain-item reveal rl”><span class=”pain-num”>01</span><div class=”pain-content”><h3>Abends noch E-Mails beantworten</h3><p>Tagsüber beim Kunden, in der Werkstatt oder bei Patienten. Das Postfach wartet trotzdem.</p></div></div>
-        <div class=”pain-item reveal rr”><span class=”pain-num”>02</span><div class=”pain-content”><h3>Angebote verschickt, nie nachgefragt</h3><p>Aufträge gehen verloren, nur weil niemand Zeit hatte, freundlich nachzuhaken.</p></div></div>
-        <div class=”pain-item reveal rl”><span class=”pain-num”>03</span><div class=”pain-content”><h3>Die Website ist veraltet</h3><p>Öffnungszeiten oder Preise stimmen nicht mehr, und die Zeit zum Ändern fehlt.</p></div></div>
-        <div class=”pain-item reveal rr”><span class=”pain-num”>04</span><div class=”pain-content”><h3>Eine Bürokraft lohnt sich nicht</h3><p>Für eine feste Stelle zu wenig, aber ein paar Stunden pro Woche würden enorm helfen.</p></div></div>
-        <div class=”pain-item reveal rl”><span class=”pain-num”>05</span><div class=”pain-content”><h3>Buchhaltung liegt stapelweise hinten an</h3><p>Der Steuerberater wartet, die Zeit läuft, aber im Tagesgeschäft kommt sie nie an die Reihe.</p></div></div>
-        <div class=”pain-item reveal rr”><span class=”pain-num”>06</span><div class=”pain-content”><h3>Beschaffung kostet zu viel Zeit</h3><p>Angebote einholen, Lieferanten vergleichen: immer wichtig, nie dringend genug.</p></div></div>
+        <div class=”pain-item reveal rl”><span class=”pain-num”>01</span><div class=”pain-icon” aria-hidden=”true”><svg viewBox=”0 0 24 24” fill=”none” stroke-width=”1.5” stroke-linecap=”round” stroke-linejoin=”round”><rect x=”2” y=”4” width=”20” height=”16” rx=”2”/><polyline points=”2,7 12,13 22,7”/></svg></div><div class=”pain-content”><h3>Abends noch E-Mails beantworten</h3><p>Tagsüber beim Kunden, in der Werkstatt oder bei Patienten. Das Postfach wartet trotzdem.</p></div></div>
+        <div class=”pain-item reveal rl d1”><span class=”pain-num”>02</span><div class=”pain-icon” aria-hidden=”true”><svg viewBox=”0 0 24 24” fill=”none” stroke-width=”1.5” stroke-linecap=”round” stroke-linejoin=”round”><path d=”M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z”/><polyline points=”14 2 14 8 20 8”/><path d=”M9 15l2 2 4-4”/></svg></div><div class=”pain-content”><h3>Angebote verschickt, nie nachgefragt</h3><p>Aufträge gehen verloren, nur weil niemand Zeit hatte, freundlich nachzuhaken.</p></div></div>
+        <div class=”pain-item reveal rl d2”><span class=”pain-num”>03</span><div class=”pain-icon” aria-hidden=”true”><svg viewBox=”0 0 24 24” fill=”none” stroke-width=”1.5” stroke-linecap=”round” stroke-linejoin=”round”><rect x=”2” y=”3” width=”20” height=”14” rx=”2”/><path d=”M8 21h8M12 17v4”/></svg></div><div class=”pain-content”><h3>Die Website ist veraltet</h3><p>Öffnungszeiten oder Preise stimmen nicht mehr, und die Zeit zum Ändern fehlt.</p></div></div>
+        <div class=”pain-item reveal rl d3”><span class=”pain-num”>04</span><div class=”pain-icon” aria-hidden=”true”><svg viewBox=”0 0 24 24” fill=”none” stroke-width=”1.5” stroke-linecap=”round” stroke-linejoin=”round”><circle cx=”12” cy=”7” r=”4”/><path d=”M6 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2”/></svg></div><div class=”pain-content”><h3>Eine Bürokraft lohnt sich nicht</h3><p>Für eine feste Stelle zu wenig, aber ein paar Stunden pro Woche würden enorm helfen.</p></div></div>
+        <div class=”pain-item reveal rl d4”><span class=”pain-num”>05</span><div class=”pain-icon” aria-hidden=”true”><svg viewBox=”0 0 24 24” fill=”none” stroke-width=”1.5” stroke-linecap=”round” stroke-linejoin=”round”><path d=”M12 2l9 5-9 5-9-5z”/><path d=”M3 12l9 5 9-5”/><path d=”M3 17l9 5 9-5”/></svg></div><div class=”pain-content”><h3>Buchhaltung liegt stapelweise hinten an</h3><p>Der Steuerberater wartet, die Zeit läuft, aber im Tagesgeschäft kommt sie nie an die Reihe.</p></div></div>
+        <div class=”pain-item reveal rl d5”><span class=”pain-num”>06</span><div class=”pain-icon” aria-hidden=”true”><svg viewBox=”0 0 24 24” fill=”none” stroke-width=”1.5” stroke-linecap=”round” stroke-linejoin=”round”><path d=”M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z”/><line x1=”3” y1=”6” x2=”21” y2=”6”/><path d=”M16 10a4 4 0 0 1-8 0”/></svg></div><div class=”pain-content”><h3>Beschaffung kostet zu viel Zeit</h3><p>Angebote einholen, Lieferanten vergleichen: immer wichtig, nie dringend genug.</p></div></div>
       </div>
       <aside class=”pain-photo reveal rr” aria-hidden=”true”>
         <img src=”assets/img/nicole-chaos.jpg” alt=”” loading=”lazy” width=”320” height=”426”>
@@ -629,6 +667,18 @@ details p,.step p,.ba > div > p,.pain p{max-width:620px}
       <span class="stmt-script">zur Klarheit.</span>
     </div>
     <p class="stmt-body reveal d3">Lassen Sie mich den ganzen Kleinkram übernehmen, damit Sie sich wieder voll auf das konzentrieren können, was Ihren Betrieb wirklich voranbringt.</p>
+  </div>
+</section>
+
+<!-- EDITORIAL FRAME: Aufzug -->
+<section class="elev-sec" aria-label="Nicole Schmidt Profil">
+  <div class="elev-inner">
+    <img class="elev-photo" src="assets/img/elevator-editorial.jpg" alt="" loading="lazy" width="600" height="800">
+    <div class="elev-overlay">
+      <img class="elev-logo" src="assets/img/ns-logo.png" alt="Nicole Schmidt" width="120" height="120" loading="lazy">
+      <p class="elev-name">Nicole Schmidt</p>
+      <span class="elev-sub">Virtuelle Assistenz · 2026</span>
+    </div>
   </div>
 </section>
 
@@ -878,7 +928,7 @@ details p,.step p,.ba > div > p,.pain p{max-width:620px}
             <a class="proj case flip" href="/arbeitsproben/eigenprojekte.html#horizon">
               <div class="stage" style="--stage:#e7e4de">
                 <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img loading="lazy" src="assets/img/projekte/horizon-start.jpg" alt="Horizon Talent: Startseite der Personalvermittlung"></div>
-                <div class="phone"><img loading="lazy" src="assets/img/projekte/horizon-praxen-handy.jpg" alt="Horizon Talent: Praxisseite auf dem Smartphone"></div>
+                <div class="phone"><div class="phone-inner"><img loading="lazy" src="assets/img/projekte/horizon-praxen-handy.jpg" alt="Horizon Talent: Praxisseite auf dem Smartphone"></div></div>
               </div>
               <div class="proj-info">
                 <span class="lab">Eigenes Projekt · live</span>
@@ -892,7 +942,7 @@ details p,.step p,.ba > div > p,.pain p{max-width:620px}
             <a class="proj case" href="/arbeitsproben/bildungskonzept.html">
               <div class="stage" style="--stage:#ebe7f5">
                 <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img loading="lazy" src="assets/img/projekte/physiobridge-start.jpg" alt="PhysioBridge Germany: Startseite"></div>
-                <div class="phone"><img loading="lazy" src="assets/img/projekte/physiobridge-campus-handy.jpg" alt="PhysioBridge Campus auf dem Smartphone"></div>
+                <div class="phone"><div class="phone-inner"><img loading="lazy" src="assets/img/projekte/physiobridge-campus-handy.jpg" alt="PhysioBridge Campus auf dem Smartphone"></div></div>
               </div>
               <div class="proj-info">
                 <span class="lab">Konzept</span>
@@ -906,7 +956,7 @@ details p,.step p,.ba > div > p,.pain p{max-width:620px}
             <a class="proj case flip" href="/arbeitsproben/eigenprojekte.html#livora">
               <div class="stage" style="--stage:#f2e2da">
                 <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img loading="lazy" src="assets/img/projekte/livora-hero.jpg" alt="Livora Soma and Sense: Startseite"></div>
-                <div class="phone"><img loading="lazy" src="assets/img/projekte/livora-handy-sense.jpg" alt="Livora: Sense Sessions auf dem Smartphone"></div>
+                <div class="phone"><div class="phone-inner"><img loading="lazy" src="assets/img/projekte/livora-handy-sense.jpg" alt="Livora: Sense Sessions auf dem Smartphone"></div></div>
               </div>
               <div class="proj-info">
                 <span class="lab">Eigene Marke</span>
@@ -933,7 +983,7 @@ details p,.step p,.ba > div > p,.pain p{max-width:620px}
             <a class="proj case flip" href="/arbeitsproben/eigenprojekte.html#dwadoma">
               <div class="stage" style="--stage:#ece6dc">
                 <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img loading="lazy" src="assets/img/projekte/dwadoma-karte.jpg" alt="DWA DOMA: interaktive Karte"></div>
-                <div class="phone"><img loading="lazy" src="assets/img/projekte/dwadoma-interview-handy.jpg" alt="DWA DOMA: Interview auf dem Smartphone"></div>
+                <div class="phone"><div class="phone-inner"><img loading="lazy" src="assets/img/projekte/dwadoma-interview-handy.jpg" alt="DWA DOMA: Interview auf dem Smartphone"></div></div>
               </div>
               <div class="proj-info">
                 <span class="lab">Konzept · Prototyp</span>
@@ -947,7 +997,7 @@ details p,.step p,.ba > div > p,.pain p{max-width:620px}
             <a class="proj case" href="../arbeitsproben/digitale-rezeption.html">
               <div class="stage" style="--stage:#d6e5da">
                 <div class="browser"><div class="bar" aria-hidden="true"><i></i><i></i><i></i></div><img loading="lazy" src="assets/img/projekte/digitale-rezeption-gaestechat.webp" alt="Digitale Rezeption: KI-Gästechat auf der Website"></div>
-                <div class="phone"><img loading="lazy" src="assets/img/projekte/digitale-rezeption-team-app.webp" alt="Digitale Rezeption: Team-App auf dem Smartphone"></div>
+                <div class="phone"><div class="phone-inner"><img loading="lazy" src="assets/img/projekte/digitale-rezeption-team-app.webp" alt="Digitale Rezeption: Team-App auf dem Smartphone"></div></div>
               </div>
               <div class="proj-info">
                 <span class="lab">Angebot / Konzept</span>
@@ -1093,6 +1143,21 @@ details p,.step p,.ba > div > p,.pain p{max-width:620px}
       <details><summary>Was ist mit Datenschutz?</summary><p>Ich bekomme nur die Zugänge, die ich für die Aufgabe brauche, und arbeite in Ihren Systemen. Auf Wunsch unterschreibe ich eine Vertraulichkeitsvereinbarung. Aus dem Gesundheitswesen bin ich den sorgsamen Umgang mit persönlichen Daten gewohnt.</p></details>
       <details><summary>Wie rechnen Sie ab?</summary><p>Nach tatsächlich geleisteten Stunden mit einer nachvollziehbaren Aufstellung. Als Freiberuflerin stelle ich Ihnen eine Rechnung. Ein Minijob ist ebenfalls möglich.</p></details>
       <details><summary>Für welche Betriebe arbeiten Sie?</summary><p>Für kleine, inhabergeführte Unternehmen: Handwerksbetriebe, Praxen, Studios, Fachgeschäfte, Dienstleister und Familienbetriebe, die Unterstützung im Büro brauchen, aber keine feste Bürokraft einstellen möchten.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- LAPTOP GLASS SECTION -->
+<section class="laptop-sec" aria-label="Digital. Professionell. Persönlich.">
+  <div class="laptop-bg">
+    <img src="assets/img/laptop-editorial.jpg" alt="" loading="lazy" width="600" height="800">
+  </div>
+  <div class="wrap">
+    <div class="laptop-glass reveal zoom">
+      <img class="laptop-glass-logo" src="assets/img/ns-logo.png" alt="NS" width="70" height="70" loading="lazy">
+      <h2>Digital.<br><em>Professionell.</em><br>Persönlich.</h2>
+      <p>Ich übernehme Ihre Büroaufgaben mit moderner Technik und echtem Engagement.</p>
+      <a class="btn btn-gold" href="#kontakt">Gespräch vereinbaren</a>
     </div>
   </div>
 </section>
