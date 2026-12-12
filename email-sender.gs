@@ -200,9 +200,9 @@ a{text-decoration:none}
             </table>
           </td>
           <td class="portrait-cell" style="vertical-align:bottom;width:180px;padding:0" align="right">
-            <img src="https://nicoleschmidt-va.netlify.app/assets/img/ns-portrait.jpg"
+            <img src="https://nicoleschmidt-va.netlify.app/assets/img/nicole-hero.jpg"
                  alt="Nicole Schmidt" width="180" height="240"
-                 style="width:180px;height:240px;object-fit:cover;object-position:center top;display:block;border-radius:0 0 12px 0;opacity:.88">
+                 style="width:180px;height:240px;object-fit:cover;object-position:center top;display:block;border-radius:0 0 12px 0;opacity:.95">
           </td>
         </tr>
       </table>
