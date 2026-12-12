@@ -531,18 +531,14 @@ details p,.step p,.ba > div > p,.pain p{max-width:620px}
 .ns-display-text span{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);font-weight:700}
 
 /* ── Elevator editorial section ── */
-.elev-sec{background:var(--navy);overflow:hidden;padding:0}
-.elev-inner{position:relative;max-height:88vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.elev-photo{width:100%;min-height:55vh;object-fit:cover;object-position:center;display:block;filter:brightness(.72) contrast(1.08)}
-.elev-overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,1.5vh,16px);background:linear-gradient(to bottom,rgba(30,28,24,.18),rgba(30,28,24,.55))}
-.elev-logo{width:clamp(80px,10vw,120px);height:auto;filter:invert(1);mix-blend-mode:screen;opacity:.95}
-.elev-name{font-family:var(--serif);font-size:clamp(22px,3.5vw,46px);color:#fff;letter-spacing:.12em;margin:0;text-align:center;text-shadow:0 2px 32px rgba(0,0,0,.55)}
-.elev-sub{font-size:11px;font-weight:700;letter-spacing:.35em;text-transform:uppercase;color:var(--brass-2);text-shadow:0 1px 10px rgba(0,0,0,.8);text-align:center}
+.elev-sec{background:#0e0d0b;overflow:hidden;padding:0}
+.elev-inner{display:flex;align-items:center;justify-content:center;max-height:92vh;overflow:hidden}
+.elev-photo{width:100%;height:100%;object-fit:cover;object-position:center 38%;display:block;max-height:92vh}
 
 /* ── Laptop-Heel Glass Section ── */
 .laptop-sec{position:relative;overflow:hidden;min-height:68vh;display:flex;align-items:center;padding:clamp(70px,10vw,120px) 0}
 .laptop-bg{position:absolute;inset:0}
-.laptop-bg img{width:100%;height:100%;object-fit:cover;object-position:center top;filter:brightness(.52) saturate(.85)}
+.laptop-bg img{width:100%;height:100%;object-fit:cover;object-position:center 25%;filter:brightness(.52) saturate(.85)}
 .laptop-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(30,28,24,.7) 0%,rgba(30,28,24,.18) 100%)}
 .laptop-glass{position:relative;z-index:2;background:rgba(250,248,244,.07);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border:1px solid rgba(250,248,244,.16);border-radius:28px;padding:clamp(32px,5vw,56px);max-width:490px;color:#fff}
 .laptop-glass-logo{width:clamp(50px,6vw,70px);height:auto;filter:invert(1);mix-blend-mode:screen;opacity:.85;margin-bottom:clamp(12px,1.8vw,20px)}
@@ -694,14 +690,9 @@ details p,.step p,.ba > div > p,.pain p{max-width:620px}
 </section>
 
 <!-- EDITORIAL FRAME: Aufzug -->
-<section class="elev-sec" aria-label="Nicole Schmidt Profil">
+<section class="elev-sec" aria-label="Nicole Schmidt · Virtual Assistant">
   <div class="elev-inner">
-    <img class="elev-photo" src="assets/img/elevator-editorial.jpg" alt="" loading="lazy" width="600" height="800">
-    <div class="elev-overlay">
-      <img class="elev-logo" src="assets/img/ns-logo.png" alt="Nicole Schmidt" width="120" height="120" loading="lazy">
-      <p class="elev-name">Nicole Schmidt</p>
-      <span class="elev-sub">Virtuelle Assistenz · 2026</span>
-    </div>
+    <img class="elev-photo" src="assets/img/elevator-editorial.jpg" alt="Nicole Schmidt · Virtual Assistant" loading="lazy" width="980" height="1225">
   </div>
 </section>
 
