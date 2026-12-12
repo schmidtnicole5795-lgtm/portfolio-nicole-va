@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nicole Schmidt · Virtuelle Assistenz</title>
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='40' fill='%232a2a28'/%3E%3Ccircle cx='100' cy='100' r='82' fill='none' stroke='%23bfb6a4' stroke-width='2'/%3E%3Ctext x='100' y='132' text-anchor='middle' font-family='Georgia%2Cserif' font-size='80' font-weight='700' letter-spacing='-8' fill='%23f5f3f0'%3ENS%3C/text%3E%3C/svg%3E">
+<link rel="icon" type="image/png" href="assets/img/ns-logo.png">
 <meta name="claude:search" content="Website von Nicole Schmidt für virtuelle Assistenz bei kleinen, inhabergeführten Betrieben in Deutschland. Zeigt Leistungen, Kompetenzen, Ablauf, Projekte, Honorar und Kontakt, mit Scroll-Effekten in Nachtblau und Messing. Auch: VA-Portfolio, Bürodienstleistung, Landingpage.">
 <meta name="description" content="Virtuelle Assistenz für inhabergeführte Betriebe in Deutschland: E-Mails, Termine, Angebote nachfassen, Website und Kundenpost. Persönlich erreichbar, vertraulich, auf Stundenbasis.">
 <meta name="theme-color" content="#2a2a28">
@@ -136,7 +136,7 @@ section{padding:130px 0;position:relative}
 #intro.out{transform:translateY(-101%);visibility:hidden}
 #intro .folder{position:relative;width:min(540px,88vw);aspect-ratio:1.42;border:1px solid rgba(191,182,164,.28);border-top:1px solid rgba(191,182,164,.5);border-radius:18px 40px 18px 18px;background:linear-gradient(165deg,#272523,#1a1917);box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 120px 220px -20px rgba(0,0,0,.95),0 50px 100px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.6);padding:clamp(22px,4vw,42px);display:flex;flex-direction:column;justify-content:space-between;opacity:0;transform:translateY(60px) scale(.93);animation:pop 1s .1s cubic-bezier(.16,.86,.3,1) forwards}
 #intro .folder::before{content:"";position:absolute;left:-1px;top:-20px;width:40%;height:20px;border:1px solid rgba(191,182,164,.4);border-bottom:0;border-radius:12px 18px 0 0;background:#1e1d1b}
-#intro .mono{width:clamp(54px,9vw,78px);height:auto}
+#intro .mono{width:clamp(70px,12vw,110px);height:auto;object-fit:contain;filter:invert(1);mix-blend-mode:screen;opacity:.9}
 #intro h2{font-family:var(--serif);font-weight:400;font-size:clamp(44px,9vw,84px);line-height:1;letter-spacing:.01em;color:#f5f3f0}
 #intro .scr{font-family:var(--script);font-size:clamp(26px,4.5vw,40px);color:#bfb6a4;margin-top:4px}
 #intro .meta{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#a39d92}
@@ -411,9 +411,9 @@ footer a{color:var(--muted)}
 @media (max-width:900px){.calc{grid-template-columns:1fr}.calc-out{position:static}}
 
 /* ── NS logo in header ── */
-.brand{flex-direction:row;align-items:center;gap:13px}
-.brand-logo{width:40px;height:40px;color:#fff;flex-shrink:0;transition:width .4s var(--ease),height .4s var(--ease)}
-header.scrolled .brand-logo{width:34px;height:34px}
+.brand{flex-direction:row;align-items:center;gap:14px}
+.brand-logo{width:48px;height:48px;flex-shrink:0;transition:width .4s var(--ease),height .4s var(--ease);object-fit:contain;filter:invert(1);mix-blend-mode:screen}
+header.scrolled .brand-logo{width:40px;height:40px}
 .brand-name{display:flex;flex-direction:column;line-height:1.1}
 .brand-name b{font-family:var(--serif);font-size:21px;font-weight:500;letter-spacing:.04em;white-space:nowrap;color:#fff}
 .brand-name .brand-va{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass-2)}
@@ -438,8 +438,8 @@ nav a.active::after{transform:scaleX(1)}
 @media(max-width:620px){.intro-nav-pills{display:none}.intro-year{display:none}}
 
 /* ── footer logo ── */
-.footer-brand{display:flex;align-items:center;gap:10px}
-.footer-logo{width:26px;height:26px;color:var(--muted);opacity:.6;flex-shrink:0}
+.footer-brand{display:flex;align-items:center;gap:12px}
+.footer-logo{width:34px;height:34px;object-fit:contain;mix-blend-mode:multiply;opacity:.55;flex-shrink:0}
 
 /* ── prose line-length cap ── */
 details p,.step p,.ba > div > p,.pain p{max-width:620px}
@@ -480,6 +480,13 @@ details p,.step p,.ba > div > p,.pain p{max-width:620px}
 .about-img.tablet{background:#f9f7f5}
 .about-img.tablet img{object-position:center top}
 .about-img.tablet::after{border-color:rgba(124,111,93,.18)}
+
+/* ── NS logo display (editorial, large) ── */
+.ns-display{display:flex;align-items:center;gap:clamp(16px,3vw,32px);margin-bottom:clamp(20px,3vw,36px);padding-bottom:clamp(18px,2.5vw,28px);border-bottom:1px solid var(--line)}
+.ns-display img{width:clamp(60px,8vw,90px);height:auto;object-fit:contain;mix-blend-mode:multiply}
+.ns-display-text{display:flex;flex-direction:column;gap:2px}
+.ns-display-text strong{font-family:var(--serif);font-size:clamp(18px,2vw,24px);font-weight:500;letter-spacing:.05em;color:var(--ink)}
+.ns-display-text span{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);font-weight:700}
 </style>
 <noscript><style>#intro{display:none}</style></noscript>
 </head>
@@ -498,16 +505,7 @@ details p,.step p,.ba > div > p,.pain p{max-width:620px}
   </div>
   <div class="folder">
     <div>
-      <svg class="mono" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Monogramm NS">
-        <defs>
-          <path id="mono-ring" d="M 110,16 a 94,94 0 1,1 0,0.001"/>
-        </defs>
-        <circle cx="110" cy="110" r="94" fill="none" stroke="#bfb6a4" stroke-width="1.2" opacity=".7"/>
-        <text x="110" y="142" text-anchor="middle" font-family="'Bodoni Moda','Playfair Display',Georgia,serif" font-weight="400" font-size="82" letter-spacing="4" fill="#f5f3f0">NS</text>
-        <text font-family="Manrope,Arial,sans-serif" font-size="9.5" letter-spacing="4.5" fill="#bfb6a4" opacity=".6">
-          <textPath href="#mono-ring" startOffset="8%">VIRTUELLE ASSISTENZ · NICOLE SCHMIDT ·</textPath>
-        </text>
-      </svg>
+      <img class="mono" src="assets/img/ns-logo.png" alt="Nicole Schmidt NS Logo" width="96" height="96">
     </div>
     <div><h2>Portfolio</h2><div class="scr">Nicole Schmidt</div></div>
     <div class="meta"><span>Virtuelle Assistenz</span><span>2026</span></div>
@@ -521,10 +519,7 @@ details p,.step p,.ba > div > p,.pain p{max-width:620px}
 <header id="hdr">
   <div class="wrap bar">
     <a class="brand" href="#top">
-      <svg class="brand-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-        <circle cx="100" cy="100" r="91" fill="none" stroke="currentColor" stroke-width="1.4"/>
-        <text x="100" y="128" text-anchor="middle" font-family="'Bodoni Moda','Playfair Display',Georgia,serif" font-size="78" font-weight="400" letter-spacing="2" fill="currentColor">NS</text>
-      </svg>
+      <img class="brand-logo" src="assets/img/ns-logo.png" alt="NS" width="48" height="48">
       <span class="brand-name"><b>Nicole Schmidt</b><span class="brand-va">Virtuelle Assistenz</span></span>
     </a>
     <nav aria-label="Hauptnavigation"><ul>
@@ -971,6 +966,13 @@ details p,.step p,.ba > div > p,.pain p{max-width:620px}
   <div class="wrap about">
     <div class="about-img tablet reveal clip"><img src="assets/img/nicole-tablet.jpg" alt="Nicole Schmidt mit Tablet" width="480" height="600"></div>
     <div class="reveal d2">
+      <div class="ns-display">
+        <img src="assets/img/ns-logo.png" alt="Nicole Schmidt NS Logo" width="90" height="90">
+        <div class="ns-display-text">
+          <strong>Nicole Schmidt</strong>
+          <span>Virtuelle Assistenz</span>
+        </div>
+      </div>
       <span class="kicker">Über mich</span>
       <h2 id="about-h">Zuverlässig, weil ich es <em>gewohnt</em> bin.</h2>
       <span class="sec-script" aria-hidden="true">verlässlich</span>
@@ -1111,10 +1113,7 @@ details p,.step p,.ba > div > p,.pain p{max-width:620px}
 <footer>
   <div class="wrap">
     <span class="footer-brand">
-      <svg class="footer-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-        <circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="2"/>
-        <text x="100" y="130" text-anchor="middle" font-family="'Bodoni Moda','Playfair Display',Georgia,serif" font-size="84" font-weight="500" letter-spacing="-10" fill="currentColor">NS</text>
-      </svg>
+      <img class="footer-logo" src="assets/img/ns-logo.png" alt="NS" width="34" height="34">
       <span>© 2026 Nicole Schmidt · Virtuelle Assistenz · Sulingen, Niedersachsen</span>
     </span>
     <span><a href="/">Gesamtportfolio</a> · <a href="#top">Nach oben ↑</a></span>
