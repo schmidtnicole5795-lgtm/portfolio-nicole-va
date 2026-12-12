@@ -66,6 +66,10 @@ nav a:hover{color:#fff}nav a:hover::after{transform:scaleX(1)}
 .btn-sm{padding:11px 18px;font-size:14px}
 @media (max-width:1220px){nav{display:none}}
 @media (max-width:560px){.tel span{display:none}.btn-sm{display:none}}
+.lang-sw{display:flex;align-items:center;border:1px solid rgba(255,255,255,.22);border-radius:999px;overflow:hidden;flex-shrink:0}
+.lang-btn{background:transparent;border:none;color:rgba(255,255,255,.5);font:700 11px/1 var(--sans);letter-spacing:.12em;padding:7px 11px;cursor:pointer;transition:background .3s,color .3s;white-space:nowrap}
+.lang-btn.active,.lang-btn:hover{background:var(--brass);color:#fff}
+@media(max-width:420px){.lang-sw{display:none}}
 
 /* hero — editorial overlay style (Camila Hayes ref) */
 .hero{position:relative;min-height:100vh;background:var(--navy);color:#fff;overflow:hidden;display:flex;align-items:stretch;padding:0}
@@ -607,7 +611,11 @@ details p,.step p,.ba > div > p,.pain p{max-width:620px}
     </ul></nav>
     <div class="hright">
       <a class="tel" href="tel:+491733139411"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span>0173 3139411</span></a>
-      <a class="btn btn-gold btn-sm" href="#kontakt">Gespräch vereinbaren</a>
+      <a class="btn btn-gold btn-sm hdr-cta" href="#kontakt">Gespräch vereinbaren</a>
+      <div class="lang-sw" aria-label="Sprache / Language">
+        <button class="lang-btn active" data-l="de" aria-pressed="true">DE</button>
+        <button class="lang-btn" data-l="en" aria-pressed="false">EN</button>
+      </div>
     </div>
   </div>
 </header>
@@ -642,7 +650,7 @@ details p,.step p,.ba > div > p,.pain p{max-width:620px}
       <div class="hero-photo-fill">
         <img src="assets/img/nicole-chaos.jpg" alt="Nicole Schmidt, Virtuelle Assistenz" width="920" height="1200">
       </div>
-      <div class="badge fade"><span class="dot"></span><b>Nicole Schmidt</b>Deutsch · Englisch · Russisch</div>
+      <div class="badge fade"><span class="dot"></span><b>Nicole Schmidt</b><span class="badge-langs">Deutsch · Englisch · Russisch</span></div>
       <div class="hero-overlap fade d2">
         <span class="hero-overlap-name">Nicole Schmidt</span>
         <span class="hero-overlap-sub">Virtuelle Assistenz · Sulingen, Niedersachsen</span>
@@ -1217,9 +1225,9 @@ details p,.step p,.ba > div > p,.pain p{max-width:620px}
   <div class="wrap">
     <span class="footer-brand">
       <img class="footer-logo" src="assets/img/ns-logo.png" alt="NS" width="34" height="34">
-      <span>© 2026 Nicole Schmidt · Virtuelle Assistenz · Sulingen, Niedersachsen</span>
+      <span class="footer-txt">© 2026 Nicole Schmidt · Virtuelle Assistenz · Sulingen, Niedersachsen</span>
     </span>
-    <span><a href="/">Gesamtportfolio</a> · <a href="#top">Nach oben ↑</a></span>
+    <span><a href="/" class="footer-port">Gesamtportfolio</a> · <a href="#top" class="footer-top">Nach oben ↑</a></span>
   </div>
 </footer>
 
@@ -1448,6 +1456,393 @@ details p,.step p,.ba > div > p,.pain p{max-width:620px}
     set('r-total', (total < 0 ? '− ' : '') + eur(Math.abs(total))); set('r-year', eur(total*12));
   }
   f.addEventListener('input', run); run();
+})();
+
+/* ===== i18n ===== */
+(function(){
+var T={
+de:{
+ brandVa:'Virtuelle Assistenz',hdrCta:'Gespräch vereinbaren',
+ nav:['Leistungen','Kompetenzen','Ablauf','Projekte','Über mich','Honorar','Fragen'],
+ heroLabel:'Virtuelle Assistenz · 2026',
+ h1a:'Sie führen',h1b:'Ihren Betrieb.',
+ heroLead:'Lästige Büroarbeit und Buchhaltung kosten Sie täglich wertvolle Zeit. Ich übernehme das — verlässlich und vertraulich, damit Sie sich voll auf Ihr Geschäft konzentrieren können.',
+ cta1:'Kostenloses Kennenlerngespräch',cta2:'Was ich übernehme',
+ trust:['Persönlich erreichbar','Keine Vertragsbindung','Stundenweise abrechenbar','DSGVO-bewusst'],
+ badgeLangs:'Deutsch · Englisch · Russisch',
+ heroSub:'Virtuelle Assistenz · Sulingen, Niedersachsen',
+ mq:['E-Mails beantworten','Termine koordinieren','Angebote nachfassen','Belege sortieren','Rechnungen stellen','Website aktuell halten','Beschaffung organisieren','Lieferanten managen','Ordnung in der Ablage'],
+ painKicker:'Kommt Ihnen das bekannt vor?',
+ painH2:'Ihr Betrieb läuft. <em>Der Schreibtisch</em> leider auch.',
+ painP:'Sie haben Ihr Unternehmen über Jahre aufgebaut. Ihre Kundschaft schätzt Sie, weil Sie gute Arbeit machen. Doch die Büroarbeit wächst mit, und digitale Aufgaben kommen ständig dazu.',
+ painCaption:'Klingt das bekannt?',
+ painItems:[
+  ['Abends noch E-Mails beantworten','Tagsüber beim Kunden, in der Werkstatt oder bei Patienten. Das Postfach wartet trotzdem.'],
+  ['Angebote verschickt, nie nachgefragt','Aufträge gehen verloren, nur weil niemand Zeit hatte, freundlich nachzuhaken.'],
+  ['Die Website ist veraltet','Öffnungszeiten oder Preise stimmen nicht mehr, und die Zeit zum Ändern fehlt.'],
+  ['Eine Bürokraft lohnt sich nicht','Für eine feste Stelle zu wenig, aber ein paar Stunden pro Woche würden enorm helfen.'],
+  ['Buchhaltung liegt stapelweise hinten an','Der Steuerberater wartet, die Zeit läuft, aber im Tagesgeschäft kommt sie nie an die Reihe.'],
+  ['Beschaffung kostet zu viel Zeit','Angebote einholen, Lieferanten vergleichen: immer wichtig, nie dringend genug.']
+ ],
+ stmtLabel:'Leitmotiv',stmtH:'VON CHAOS',stmtScript:'zur Klarheit.',
+ stmtBody:'Lassen Sie mich den ganzen Kleinkram übernehmen, damit Sie sich wieder voll auf das konzentrieren können, was Ihren Betrieb wirklich voranbringt.',
+ svcKicker:'Was ich übernehme',svcH2:'Ihre Büroarbeit, <em>in guten Händen.</em>',
+ svcP:'Jede Aufgabe startet mit einem klar beschriebenen ersten Ergebnis. So sehen Sie nach kurzer Zeit, was Sie für Ihr Geld bekommen.',
+ svcRes:'Ihr erstes Ergebnis',
+ svcs:[
+  ['Kundenanfragen und E-Mails','Ich beantworte Anfragen mit freundlichen Vorlagen, behalte offene Fragen im Blick und sortiere Reklamationen für Sie vor.','Eine Liste aller offenen Anfragen und fertige Antwortvorlagen'],
+  ['Termine, Kurse und Veranstaltungen','Anmeldungen, Wartelisten, Umbuchungen und Erinnerungen. Nach dem Termin sammle ich Rückmeldungen ein.','Ein geregelter Anmeldeablauf mit passenden E-Mail-Texten'],
+  ['Angebote nachfassen','Ich pflege Ihre Kundenkartei, halte nach, welche Angebote noch offen sind, und notiere zu jedem Kontakt den nächsten Schritt.','Eine Übersicht offener Angebote mit Erinnerungsterminen'],
+  ['Beschaffung und Lieferanten','Angebote einholen und vergleichen, Lieferanten koordinieren, Bestellungen aufgeben und nachhalten, Rahmenverträge im Blick behalten, Lagerbestand prüfen.','Eine übersichtliche Lieferantenliste mit offenen Bestellungen und nächsten Schritten'],
+  ['Vorbereitende Buchhaltung','Belege sammeln und sortieren, Rechnungen nach Ihrer Vorgabe stellen, Zahlungseingänge prüfen und eine monatliche Übersicht für Sie oder Ihren Steuerberater bereithalten.','Alle Belege des laufenden Monats sortiert und aufgelistet'],
+  ['Ihre Website pflegen','Ich erstelle und pflege Ihre Website: Texte, Preise und Öffnungszeiten aktuell halten, Formulare und Buchungslinks einrichten, Handyansicht prüfen. Ob bestehendes System oder neue Seite.','Eine überarbeitete Seite, auf der Kunden Sie leicht erreichen'],
+  ['Kundenpost und Newsletter','Aus Ihren Stichpunkten wird ein ansprechender Rundbrief. Ich prüfe Links und Testversand und nutze Inhalte auch für Social Media.','Ein versandfertiger Newsletter, geprüft und getestet'],
+  ['Social-Media-Beiträge','Ich bereite Beiträge für Instagram und andere Kanäle vor: Texte, Bildhinweise und Hashtags, abgestimmt auf Ihren Ton. Sie geben frei, ich veröffentliche oder übergebe alles fertig.','Drei fertige Beiträge, die Sie direkt veröffentlichen können'],
+  ['Digitale Helfer, einfach erklärt','Zum Beispiel: Kontaktformular-Anfragen landen automatisch in einer Liste, Gesprächsnotizen werden zu Aufgaben. Ich richte einen konkreten Ablauf ein, teste ihn und erkläre ihn Ihnen in Ruhe. Nichts geht ohne Ihre Freigabe raus.','Ein eingerichteter, getesteter Ablauf mit schriftlicher Anleitung'],
+  ['Recherche und Vergleiche','Ob neuer Lieferant, Software oder Fördermöglichkeit: Ich vergleiche Angebote und lege Ihnen eine klare Auswahl vor.','Eine übersichtliche Vergleichstabelle mit Empfehlung'],
+  ['Ordnung in der Ablage','Formulare und Infoblätter erstellen, digitale Ordner sortieren und wiederkehrende Abläufe als kurze Anleitung festhalten.','Eine aufgeräumte Ablage, in der alles schnell zu finden ist']
+ ],
+ skKicker:'Kompetenzen',skH2:'Alles, was eine gute <em>Assistenz</em> ausmacht.',
+ skP:'Die typischen Aufgaben einer virtuellen Assistenz, verbunden mit dem, was ich aus Gesundheitswesen, Recruiting und Website-Projekten mitbringe.',
+ skGroups:[
+  ['Büroorganisation',['E-Mail-Management und Postfach-Ordnung','Kalender- und Terminverwaltung','Wiedervorlagen und Fristen im Blick','Digitale Ablage und Dokumentenpflege','Arbeitsanweisungen für wiederkehrende Abläufe']],
+  ['Kommunikation',['Kundenanfragen schriftlich beantworten','Rückrufe und Telefonate nach Absprache','Geschäftskorrespondenz in klarer Sprache','Deutsch, Englisch und Russisch','Freundlicher Ton, auch bei Reklamationen']],
+  ['Kunden und Vertrieb',['Kundenkartei (CRM) pflegen','Anfragen vorqualifizieren','Angebote nachhalten und nachfassen','Kontakte recherchieren, z. B. über LinkedIn und XING','Gesprächsnotizen strukturiert festhalten']],
+  ['Daten und Dokumente',['Tabellen in Excel und Google Sheets','Listen bereinigen und aktuell halten','Formulare, Briefe und Infoblätter erstellen','Präsentationen und Vorlagen gestalten','Recherchen mit sauberer Quellenangabe']],
+  ['Online-Auftritt',['Websites erstellen und pflegen (HTML, CSS, JavaScript)','Texte, Preise und Öffnungszeiten aktualisieren','Kontakt- und Buchungsformulare einrichten','Funktionen und Abläufe einbauen und testen','Grafiken in Canva, Grundlagen Social Media']],
+  ['Arbeitsweise',['Selbstständig und eigenverantwortlich','Genau, auch bei Kleinigkeiten','Termingerecht und verlässlich','Diskret im Umgang mit Daten','Klare Prioritäten, kurze Wege']]
+ ],
+ toolsLabel:'Programme, mit denen ich arbeite',
+ procKicker:'So arbeiten wir zusammen',procH2:'In vier Schritten zu <em>mehr Ruhe.</em>',
+ procLead:'Ohne Risiko, ohne lange Bindung. Sie testen die Zusammenarbeit erst an einer kleinen, klar begrenzten Aufgabe.',
+ procCta:'Ersten Schritt machen',
+ steps:[
+  ['Schritt 1','Ein Gespräch am Telefon','Etwa 20 Minuten, kostenlos. Sie erzählen mir, was liegen bleibt. Ich höre zu und frage nach, welche Programme Sie nutzen.','Kostenlos und unverbindlich'],
+  ['Schritt 2','Ein kleiner Probeauftrag','Wir wählen eine Aufgabe mit einem klaren Ergebnis, zum Beispiel Ihr Postfach aufräumen oder die Website aktualisieren. Den Umfang legen wir vorher fest.','Fester Rahmen, keine Überraschungen'],
+  ['Schritt 3','Zugänge sicher einrichten','Ich bekomme nur die Zugänge, die ich wirklich brauche. Auf Wunsch unterschreibe ich eine Vertraulichkeitsvereinbarung.','Sie behalten die Kontrolle'],
+  ['Schritt 4','Regelmäßige Unterstützung','Feste Stunden pro Woche oder Monat, dazu jeden Montag Ihre kurze Übersicht. Sie können jederzeit anpassen oder pausieren.','Flexibel anpassbar']
+ ],
+ projKicker:'Projekte',projH2:'Was ich bereits <em>umgesetzt</em> habe.',
+ projP:'Websites, Abläufe und Konzepte aus meiner Arbeit und meinen eigenen Projekten.',
+ projNote:'Eigene Projekte sind als solche gekennzeichnet. Ich nenne keine Kundenzahlen oder Umsätze, die ich nicht belegen kann.',
+ aboutVa:'Virtuelle Assistenz',aboutKicker:'Über mich',
+ aboutH2:'Zuverlässig, weil ich es <em>gewohnt</em> bin.',
+ aboutLead:'Ich bin Nicole Schmidt, staatlich anerkannte Physiotherapeutin aus Sulingen. Seit Jahren arbeite ich mit Menschen, die sich auf mich verlassen. Diese Sorgfalt bringe ich in Ihre Büroarbeit mit.',
+ counters:['Jahre Berufserfahrung mit Patienten und Kunden','Sprachen: Deutsch, Englisch, Russisch','eigene Website- und Digitalprojekte'],
+ cv:[['seit 2026','Physiotherapeutin bei Point of Physio, dazu Website und Marketing der Praxis'],['seit 2025','Online-Dozentin für Deutsch und medizinische Fachsprache'],['2025','Recruiting: Kontakte gefunden, in der Kundenkartei gepflegt und nachgefasst'],['2020–2025','Selbstständige Physiotherapeutin mit eigener Organisation und Terminplanung']],
+ trustKicker:'Vertrauen',trustH2:'Ihre Daten. <em>Ihre Regeln.</em>',
+ trustItems:[['Vertraulich','Was ich in Ihrem Betrieb sehe, bleibt dort. Auf Wunsch mit schriftlicher Vereinbarung.'],['Nur nötige Zugänge','Ich arbeite in Ihren Programmen und nur mit den Rechten, die für die Aufgabe nötig sind.'],['Nichts ohne Freigabe','Wichtige Nachrichten, Angebote und Rechnungen gehen erst raus, wenn Sie zugestimmt haben.'],['Persönlich erreichbar','Sie haben eine feste Ansprechpartnerin, per Telefon, WhatsApp und E-Mail. Kein Callcenter.']],
+ calcKicker:'Ersparnis-Rechner',calcH2:'Was bringt Ihnen <em>Entlastung im Büro?</em>',
+ calcP:'Schieben Sie die Regler auf die Werte Ihres Betriebs. Der Rechner zeigt, wie viel Zeit Sie zurückgewinnen, was diese Zeit für Sie wert ist und was zusätzlich drin ist, wenn kein Angebot mehr liegen bleibt.',
+ calcFormH:'Ihre Werte',calcHint:'Grobe Schätzungen reichen völlig.',
+ calcFields:[['Büroarbeit pro Woche','E-Mails, Anfragen, Angebote, Termine, Belege, Website'],['Davon kann ich übernehmen','Alles, wofür nicht Ihr Fachwissen als Meister nötig ist'],['Wert Ihrer eigenen Arbeitsstunde','Was eine Stunde Arbeit im Auftrag oder in der Werkstatt einbringt'],['Mein Stundensatz','Je nach Aufgabe 40 bis 60 €, siehe Honorar'],['Angebote pro Monat','Wie viele Angebote Sie im Monat verschicken'],['Durchschnittlicher Auftragswert','Netto, grob geschätzt'],['Mehr Zusagen durch Nachfassen','Zusätzliche Aufträge, wenn jedes Angebot freundlich nachgefasst wird']],
+ calcResH:'Ihr Ergebnis pro Monat',
+ kpiLabels:['Stunden mehr für Aufträge, Kunden oder Feierabend','volle Arbeitstage à 8 Stunden','Vorteil pro Monat für Ihren Betrieb, nach Abzug meines Honorars'],
+ calcList:['Wert Ihrer zurückgewonnenen Zeit','Mein Honorar für diese Stunden','Umsatz aus zusätzlichen Zusagen','Hochgerechnet aufs Jahr'],
+ calcCta:'Kostenloses Kennenlernen buchen',
+ calcPlus:'Im Vergleich zu einer festen Bürokraft zahlen Sie nur die tatsächlich geleisteten Stunden: keine Lohnnebenkosten, kein Arbeitsplatz, keine Einarbeitung, kein Ausfall bei Urlaub oder Krankheit.',
+ calcNote:'Beispielrechnung auf Basis Ihrer eigenen Angaben, keine Zusage eines bestimmten Ergebnisses. Ein Monat wird mit 4,33 Wochen gerechnet. Ich übernehme die Stunden, die Ihnen frei werden, zu meinem Stundensatz.',
+ ratesKicker:'Honorar',ratesH2:'Faire Preise, <em>klar abgerechnet.</em>',
+ ratesP:'Sie zahlen nur die Zeit, die tatsächlich anfällt. Mit Stundennachweis und ohne Mindestlaufzeit.',
+ rateItems:[['Büro und Organisation','Für regelmäßige Aufgaben mit planbarem Umfang.',['E-Mails und Kundenanfragen','Termine und Anmeldungen','Angebote nachfassen','Lieferanten und Recherche']],['Website und Kundenpost','Wenn Ihr Auftritt nach außen aktuell und einladend sein soll.',['Website-Texte und Preise pflegen','Formulare und Buchung prüfen','Newsletter erstellen und testen']],['Digitale Helfer','Einrichtung, Test und Anleitung eines konkreten Ablaufs, nach vorheriger Absprache des Aufwands.',['Formular wird zur Aufgabenliste','Antwortentwürfe vorbereiten','Schriftliche Anleitung für Sie']]],
+ ratesNote:'Der Probeauftrag hat einen festen, vorher vereinbarten Rahmen. Ich arbeite als Freiberuflerin auf Rechnung oder im Rahmen eines Minijobs, komplett remote.',
+ faqKicker:'Häufige Fragen',faqH2:'Gut zu <em>wissen.</em>',faqLead:'Ihre Frage ist nicht dabei? Rufen Sie mich gern an.',
+ faqs:[['Muss ich mich mit Technik auskennen?','Nein. Ich arbeite mit den Programmen, die Sie schon nutzen, und erkläre alles in Ruhe und in verständlichen Worten. Wenn etwas neu eingerichtet wird, bekommen Sie eine kurze schriftliche Anleitung.'],['Wie erreiche ich Sie?','Unter 0173 3139411 per Telefon sowie per WhatsApp (Nachricht oder Anruf) und per E-Mail. Sie haben immer dieselbe Ansprechpartnerin. Feste Zeiten für Rückfragen stimmen wir zu Beginn gemeinsam ab.'],['Muss ich mich lange binden?','Nein. Wir beginnen mit einem kleinen Probeauftrag. Danach entscheiden Sie, ob und in welchem Umfang wir weitermachen. Pausieren oder Anpassen ist jederzeit möglich.'],['Was ist mit Datenschutz?','Ich bekomme nur die Zugänge, die ich für die Aufgabe brauche, und arbeite in Ihren Systemen. Auf Wunsch unterschreibe ich eine Vertraulichkeitsvereinbarung. Aus dem Gesundheitswesen bin ich den sorgsamen Umgang mit persönlichen Daten gewohnt.'],['Wie rechnen Sie ab?','Nach tatsächlich geleisteten Stunden mit einer nachvollziehbaren Aufstellung. Als Freiberuflerin stelle ich Ihnen eine Rechnung. Ein Minijob ist ebenfalls möglich.'],['Für welche Betriebe arbeiten Sie?','Für kleine, inhabergeführte Unternehmen: Handwerksbetriebe, Praxen, Studios, Fachgeschäfte, Dienstleister und Familienbetriebe, die Unterstützung im Büro brauchen, aber keine feste Bürokraft einstellen möchten.']],
+ laptopH2:'Digital.<br><em>Professionell.</em><br>Persönlich.',laptopP:'Ich übernehme Ihre Büroaufgaben mit moderner Technik und echtem Engagement.',laptopCta:'Gespräch vereinbaren',
+ contactKicker:'Kontakt',contactH2:'Lassen Sie uns <em>sprechen.</em>',
+ contactP:'Ein kurzes, kostenloses Gespräch genügt, um zu sehen, wie ich Sie entlasten kann. Rufen Sie an oder schreiben Sie mir, auch gern per WhatsApp. Ich melde mich innerhalb eines Werktags.',
+ contactLinks:['WhatsApp, Nachricht oder Anruf','Anrufen','E-Mail','LinkedIn','Lebenslauf'],
+ contactLinkSpans:['0173 3139411','0173 3139411','schmidt.nicole5795@gmail.com','Profil ansehen','PDF herunterladen'],
+ footerTxt:'© 2026 Nicole Schmidt · Virtuelle Assistenz · Sulingen, Niedersachsen',
+ footerPort:'Gesamtportfolio',footerTop:'Nach oben ↑'
+},
+en:{
+ brandVa:'Virtual Assistant',hdrCta:'Schedule a Call',
+ nav:['Services','Skills','Process','Projects','About','Rates','FAQ'],
+ heroLabel:'Virtual Assistant · 2026',
+ h1a:'You run',h1b:'your business.',
+ heroLead:'Tedious admin work and bookkeeping consume your valuable time every day. I handle it — reliably and discreetly, so you can focus entirely on your business.',
+ cta1:'Free Discovery Call',cta2:'What I Handle',
+ trust:['Personally reachable','No long-term commitment','Billed hourly','GDPR-aware'],
+ badgeLangs:'German · English · Russian',
+ heroSub:'Virtual Assistant · Sulingen, Germany',
+ mq:['Answering emails','Coordinating appointments','Following up on quotes','Sorting receipts','Issuing invoices','Keeping websites updated','Organising procurement','Managing suppliers','Organising files'],
+ painKicker:'Does this sound familiar?',
+ painH2:'Your business runs. <em>So does your inbox.</em>',
+ painP:'You\'ve built your business over the years. Your clients value you for your expertise. But the admin work grows with it, and digital tasks keep piling up.',
+ painCaption:'Sound familiar?',
+ painItems:[
+  ['Answering emails in the evening','Out with clients, in the workshop, or with patients all day. The inbox waits regardless.'],
+  ['Quotes sent, never followed up','Jobs are lost simply because no one had time for a friendly follow-up.'],
+  ['The website is out of date','Opening hours or prices are wrong, and there\'s never time to fix them.'],
+  ['A full-time hire isn\'t worth it','Too little for a permanent position, but a few hours a week would make a huge difference.'],
+  ['Bookkeeping piling up','The accountant is waiting, the deadline looms, but daily business always takes priority.'],
+  ['Procurement takes too much time','Getting quotes, comparing suppliers — always important, never urgent enough.']
+ ],
+ stmtLabel:'Motto',stmtH:'FROM CHAOS',stmtScript:'to clarity.',
+ stmtBody:'Let me handle all the small stuff so you can focus again on what truly drives your business forward.',
+ svcKicker:'What I Handle',svcH2:'Your office work, <em>in good hands.</em>',
+ svcP:'Every task starts with a clearly defined first deliverable. That way, you\'ll quickly see what you get for your money.',
+ svcRes:'Your first deliverable',
+ svcs:[
+  ['Client Inquiries & Emails','I reply to inquiries with friendly templates, keep track of open questions, and pre-sort complaints for you.','A list of all open inquiries and ready-made reply templates'],
+  ['Appointments, Courses & Events','Registrations, waiting lists, rebookings, and reminders. After each appointment, I collect feedback.','A streamlined sign-up flow with matching email copy'],
+  ['Quote Follow-Up','I maintain your contact database, track which quotes are still open, and log the next action for every contact.','An overview of open quotes with follow-up reminders'],
+  ['Procurement & Suppliers','Request and compare quotes, coordinate suppliers, place and track orders, monitor contracts, check stock levels.','A clear supplier list with open orders and next steps'],
+  ['Bookkeeping Preparation','Collect and sort receipts, issue invoices to your spec, verify incoming payments, and prepare a monthly summary for you or your accountant.','All receipts for the current month sorted and listed'],
+  ['Website Maintenance','I create and maintain your website: keep texts, prices, and hours up to date, set up forms and booking links, check mobile view.','An updated page customers can easily use to reach you'],
+  ['Client Mail & Newsletter','From your bullet points to a polished circular. I check links, send a test version, and repurpose content for social media.','A send-ready newsletter, checked and tested'],
+  ['Social Media Posts','I prepare posts for Instagram and other channels: copy, image notes, and hashtags — matched to your voice. You approve; I publish or hand over everything ready to go.','Three ready-to-publish posts'],
+  ['Digital Tools, Simply Explained','For example: contact form submissions land automatically in a task list, meeting notes become action items. I set up a concrete workflow, test it, and walk you through it. Nothing goes out without your approval.','One set-up, tested workflow with written instructions'],
+  ['Research & Comparisons','Whether a new supplier, software, or funding option: I compare offers and present a clear shortlist.','A clear comparison table with a recommendation'],
+  ['File Organisation','Create forms and info sheets, sort digital folders, and document recurring workflows as brief instructions.','A tidy filing system where everything is easy to find']
+ ],
+ skKicker:'Skills',skH2:'Everything that makes a great <em>assistant.</em>',
+ skP:'The typical tasks of a virtual assistant, combined with what I bring from healthcare, recruiting, and web projects.',
+ skGroups:[
+  ['Office Organisation',['Email management and inbox organisation','Calendar and appointment management','Follow-ups and deadlines on track','Digital filing and document maintenance','Written instructions for recurring workflows']],
+  ['Communication',['Responding to client inquiries in writing','Return calls and calls by arrangement','Business correspondence in clear language','German, English, and Russian','Friendly tone, even with complaints']],
+  ['Clients & Sales',['Maintaining client database (CRM)','Pre-qualifying inquiries','Tracking and following up on quotes','Researching contacts, e.g. via LinkedIn and XING','Logging meeting notes in a structured way']],
+  ['Data & Documents',['Spreadsheets in Excel and Google Sheets','Cleaning up and maintaining lists','Creating forms, letters, and info sheets','Designing presentations and templates','Research with proper source referencing']],
+  ['Online Presence',['Building and maintaining websites (HTML, CSS, JavaScript)','Updating texts, prices, and opening hours','Setting up contact and booking forms','Implementing and testing functions and workflows','Graphics in Canva, social media basics']],
+  ['Working Style',['Independent and self-responsible','Precise, even with small details','On time and reliable','Discreet with data','Clear priorities, short paths']]
+ ],
+ toolsLabel:'Tools I work with',
+ procKicker:'How We Work Together',procH2:'Four steps to <em>more peace of mind.</em>',
+ procLead:'No risk, no long commitment. You test our collaboration with a small, well-defined task first.',
+ procCta:'Take the First Step',
+ steps:[
+  ['Step 1','A Phone Call','About 20 minutes, free of charge. You tell me what\'s piling up. I listen and ask about the tools you use.','Free and non-binding'],
+  ['Step 2','A Small Trial Task','We choose a task with a clear outcome, for example tidying your inbox or updating the website. The scope is agreed in advance.','Fixed scope, no surprises'],
+  ['Step 3','Secure Access Setup','I receive only the access I genuinely need. A confidentiality agreement is available on request.','You stay in control'],
+  ['Step 4','Ongoing Support','Fixed hours per week or month, plus a brief weekly update every Monday. Adjust or pause any time.','Flexibly adjustable']
+ ],
+ projKicker:'Projects',projH2:'What I\'ve <em>already delivered.</em>',
+ projP:'Websites, workflows, and concepts from my work and my own projects.',
+ projNote:'Personal projects are marked as such. I don\'t quote client figures or revenues I cannot verify.',
+ aboutVa:'Virtual Assistant',aboutKicker:'About Me',
+ aboutH2:'Reliable, because I\'m <em>used to it.</em>',
+ aboutLead:'I\'m Nicole Schmidt, a state-registered physiotherapist from Sulingen. I\'ve spent years working with people who rely on me. I bring that same care and attention to your office work.',
+ counters:['years of professional experience with patients and clients','Languages: German, English, Russian','personal website and digital projects'],
+ cv:[['since 2026','Physiotherapist at Point of Physio, plus website and marketing for the practice'],['since 2025','Online instructor for German and medical terminology'],['2025','Recruiting: sourced contacts, maintained CRM, followed up'],['2020–2025','Self-employed physiotherapist with own practice management and scheduling']],
+ trustKicker:'Trust',trustH2:'Your data. <em>Your rules.</em>',
+ trustItems:[['Confidential','What I see in your business stays there. Available in writing if required.'],['Minimum access only','I work in your systems with only the permissions the task requires.'],['Nothing without approval','Important messages, quotes, and invoices only go out once you\'ve confirmed.'],['Personally reachable','You have one dedicated contact — by phone, WhatsApp, and email. No call centre.']],
+ calcKicker:'Savings Calculator',calcH2:'What does <em>office relief</em> mean for you?',
+ calcP:'Adjust the sliders to match your situation. The calculator shows how much time you reclaim, what that time is worth, and what extra revenue follow-up can unlock.',
+ calcFormH:'Your figures',calcHint:'Rough estimates are perfectly fine.',
+ calcFields:[['Office work per week','Emails, inquiries, quotes, appointments, receipts, website'],['Of which I can handle','Everything that doesn\'t require your expert trade knowledge'],['Value of your own working hour','What one hour of billable or workshop time is worth'],['My hourly rate','Depending on task 40–60 €, see Rates'],['Quotes per month','How many quotes you send per month'],['Average order value','Net, rough estimate'],['Extra wins through follow-up','Extra jobs when every quote gets a friendly follow-up']],
+ calcResH:'Your result per month',
+ kpiLabels:['hours more for jobs, clients, or free time','full working days of 8 hours','monthly benefit for your business, after deducting my fee'],
+ calcList:['Value of your reclaimed time','My fee for these hours','Revenue from extra conversions','Projected over the year'],
+ calcCta:'Book a Free Discovery Call',
+ calcPlus:'Compared to a full-time employee, you pay only for actual hours worked: no payroll taxes, no workplace, no onboarding, no absence cover for holidays or sickness.',
+ calcNote:'Sample calculation based on your own figures; no guarantee of any specific outcome. One month is calculated as 4.33 weeks. I take on the hours freed up at my hourly rate.',
+ ratesKicker:'Rates',ratesH2:'Fair prices, <em>clearly invoiced.</em>',
+ ratesP:'You pay only for the time actually spent. With a time log and no minimum term.',
+ rateItems:[['Office & Organisation','For recurring tasks with a predictable scope.',['Emails and client inquiries','Appointments and registrations','Quote follow-up','Suppliers and research']],['Website & Client Mail','When your public presence needs to be current and inviting.',['Updating website copy and prices','Checking forms and bookings','Creating and testing newsletters']],['Digital Helpers','Setup, testing, and instructions for a specific workflow, with the scope agreed in advance.',['Form becomes a task list','Preparing reply drafts','Written instructions for you']]],
+ ratesNote:'The trial task has a fixed, pre-agreed scope. I work as a freelancer invoicing per hour, or as a marginal employee — fully remote.',
+ faqKicker:'FAQ',faqH2:'Good to <em>know.</em>',faqLead:'Question not listed? Feel free to call me.',
+ faqs:[['Do I need to be tech-savvy?','No. I work with the tools you already use and explain everything calmly in plain language. If something new is set up, you receive a brief written guide.'],['How can I reach you?','At +49 173 3139411 by phone, WhatsApp (message or call), and email. You\'ll always deal with the same person. We agree on set times for queries at the start.'],['Do I have to commit long-term?','No. We start with a small trial task. After that, you decide whether and to what extent we continue. Pausing or adjusting is possible at any time.'],['What about data protection?','I receive only the access I need and work in your systems. A confidentiality agreement is available on request. Working in healthcare, I\'m well used to handling personal data carefully.'],['How do you invoice?','By actual hours worked, with a clear breakdown. As a freelancer, I issue an invoice. A marginal employment arrangement is also possible.'],['What types of businesses do you work with?','Small, owner-managed businesses: tradespeople, clinics, studios, specialist retailers, service providers, and family businesses that need office support but don\'t want to hire a permanent employee.']],
+ laptopH2:'Digital.<br><em>Professional.</em><br>Personal.',laptopP:'I handle your office tasks with modern technology and genuine dedication.',laptopCta:'Schedule a Call',
+ contactKicker:'Contact',contactH2:'Let\'s <em>talk.</em>',
+ contactP:'A short, free conversation is enough to see how I can take the load off. Call or write — WhatsApp is fine too. I\'ll reply within one working day.',
+ contactLinks:['WhatsApp, message or call','Call','Email','LinkedIn','CV'],
+ contactLinkSpans:['0173 3139411','0173 3139411','schmidt.nicole5795@gmail.com','View profile','Download PDF'],
+ footerTxt:'© 2026 Nicole Schmidt · Virtual Assistant · Sulingen, Germany',
+ footerPort:'Full Portfolio',footerTop:'Back to top ↑'
+}};
+
+function setLang(lang){
+  if(!T[lang]) lang='de';
+  document.documentElement.lang=lang;
+  try{localStorage.setItem('ns-lang',lang);}catch(e){}
+  document.querySelectorAll('.lang-btn').forEach(function(b){
+    var a=b.dataset.l===lang;
+    b.classList.toggle('active',a);
+    b.setAttribute('aria-pressed',a?'true':'false');
+  });
+  var l=T[lang];
+  function $s(s,v){var e=document.querySelector(s);if(e)e.textContent=v;}
+  function $h(s,v){var e=document.querySelector(s);if(e)e.innerHTML=v;}
+  function $$s(s,arr){var es=document.querySelectorAll(s);arr.forEach(function(v,i){if(es[i])es[i].textContent=v;});}
+  function $$h(s,arr){var es=document.querySelectorAll(s);arr.forEach(function(v,i){if(es[i])es[i].innerHTML=v;});}
+
+  // Header
+  $s('.brand-va',l.brandVa); $s('.hdr-cta',l.hdrCta);
+  $$s('nav a',l.nav);
+  // Hero
+  $s('.hero-label',l.heroLabel);
+  $s('.hero h1 .line:first-child span',l.h1a);
+  $s('.hero h1 .line:last-child span',l.h1b);
+  $s('.hero .lead',l.heroLead);
+  $s('.ctas a:first-child',l.cta1); $s('.ctas a:last-child',l.cta2);
+  $$s('.trust span',l.trust);
+  $s('.badge-langs',l.badgeLangs); $s('.hero-overlap-sub',l.heroSub);
+  // Marquee
+  var mq=document.querySelector('.marquee-track');
+  if(mq){var mi=l.mq.map(function(t){return'<span>'+t+'</span>';}).join('');mq.innerHTML=mi+mi;}
+  // Pain
+  $s('#pain-h ~ .kicker, .sec-head .kicker',l.painKicker);
+  $h('#pain-h',l.painH2);
+  var painSec=document.querySelector('[aria-labelledby="pain-h"]');
+  if(painSec){$s.call(null,null,null);
+    var ph=painSec.querySelector('.sec-head .kicker');if(ph)ph.textContent=l.painKicker;
+    var ph2=painSec.querySelector('#pain-h');if(ph2)ph2.innerHTML=l.painH2;
+    var pp=painSec.querySelector('.sec-head p');if(pp)pp.textContent=l.painP;
+    var items=painSec.querySelectorAll('.pain-item');
+    l.painItems.forEach(function(v,i){if(!items[i])return;var h3=items[i].querySelector('h3'),p=items[i].querySelector('p');if(h3)h3.textContent=v[0];if(p)p.textContent=v[1];});
+    var cap=painSec.querySelector('.pain-photo-caption');if(cap)cap.textContent=l.painCaption;
+  }
+  // Statement
+  $s('.stmt-label',l.stmtLabel); $s('.stmt-h1',l.stmtH); $s('.stmt-script',l.stmtScript); $s('.stmt-body',l.stmtBody);
+  // Services
+  var svcSec=document.querySelector('[aria-labelledby="svc-h"]');
+  if(svcSec){
+    var sk=svcSec.querySelector('.kicker');if(sk)sk.textContent=l.svcKicker;
+    var sh=svcSec.querySelector('#svc-h');if(sh)sh.innerHTML=l.svcH2;
+    var sp=svcSec.querySelector('.sec-head p');if(sp)sp.textContent=l.svcP;
+    var arts=svcSec.querySelectorAll('article.svc');
+    l.svcs.forEach(function(v,i){if(!arts[i])return;
+      var h3=arts[i].querySelector('h3'),p=arts[i].querySelector('p'),res=arts[i].querySelector('.res');
+      if(h3)h3.textContent=v[0];if(p)p.textContent=v[1];
+      if(res){var sm=res.querySelector('small');if(sm)sm.textContent=l.svcRes;res.lastChild.textContent=v[2];}
+    });
+  }
+  // Skills
+  var skSec=document.querySelector('[aria-labelledby="sk-h"]');
+  if(skSec){
+    var kk=skSec.querySelector('.kicker');if(kk)kk.textContent=l.skKicker;
+    var kh=skSec.querySelector('#sk-h');if(kh)kh.innerHTML=l.skH2;
+    var kp=skSec.querySelector('.sec-head p');if(kp)kp.textContent=l.skP;
+    var skg=skSec.querySelectorAll('.sk');
+    l.skGroups.forEach(function(g,i){if(!skg[i])return;
+      var h3=skg[i].querySelector('h3'),lis=skg[i].querySelectorAll('li');
+      if(h3)h3.textContent=g[0];
+      g[1].forEach(function(v,j){if(lis[j])lis[j].textContent=v;});
+    });
+    var tl=skSec.querySelector('.tools-label');if(tl)tl.textContent=l.toolsLabel;
+  }
+  // Process
+  var prSec=document.querySelector('[aria-labelledby="proc-h"]');
+  if(prSec){
+    var pk=prSec.querySelector('.kicker');if(pk)pk.textContent=l.procKicker;
+    var ph=prSec.querySelector('#proc-h');if(ph)ph.innerHTML=l.procH2;
+    var pl=prSec.querySelector('.proc-side .lead');if(pl)pl.textContent=l.procLead;
+    var pc=prSec.querySelector('.proc-side .btn');if(pc)pc.textContent=l.procCta;
+    var sts=prSec.querySelectorAll('.step');
+    l.steps.forEach(function(v,i){if(!sts[i])return;
+      var sm=sts[i].querySelector('small'),h3=sts[i].querySelector('h3'),p=sts[i].querySelector('p'),pill=sts[i].querySelector('.pill');
+      if(sm)sm.textContent=v[0];if(h3)h3.textContent=v[1];if(p)p.textContent=v[2];if(pill)pill.textContent=v[3];
+    });
+  }
+  // Projects
+  var pjSec=document.querySelector('[aria-labelledby="proj-h"]');
+  if(pjSec){
+    var pk2=pjSec.querySelector('.kicker');if(pk2)pk2.textContent=l.projKicker;
+    var ph2=pjSec.querySelector('#proj-h');if(ph2)ph2.innerHTML=l.projH2;
+    var pp2=pjSec.querySelector('.sec-head p');if(pp2)pp2.textContent=l.projP;
+    var pn=pjSec.querySelector('.proj-note');if(pn)pn.textContent=l.projNote;
+  }
+  // About
+  var abSec=document.querySelector('[aria-labelledby="about-h"]');
+  if(abSec){
+    var av=abSec.querySelector('.ns-display-text span');if(av)av.textContent=l.aboutVa;
+    var ak=abSec.querySelector('.kicker');if(ak)ak.textContent=l.aboutKicker;
+    var ah=abSec.querySelector('#about-h');if(ah)ah.innerHTML=l.aboutH2;
+    var alead=abSec.querySelector('.lead');if(alead)alead.textContent=l.aboutLead;
+    var cs=abSec.querySelectorAll('.counters span');l.counters.forEach(function(v,i){if(cs[i])cs[i].textContent=v;});
+    var cvds=abSec.querySelectorAll('.cv div');
+    l.cv.forEach(function(v,i){if(!cvds[i])return;var sm=cvds[i].querySelector('small'),sp=cvds[i].querySelector('span');if(sm)sm.textContent=v[0];if(sp)sp.textContent=v[1];});
+  }
+  // Trust
+  var trSec=document.querySelector('[aria-labelledby="tr-h"]');
+  if(trSec){
+    var tk=trSec.querySelector('.kicker');if(tk)tk.textContent=l.trustKicker;
+    var th=trSec.querySelector('#tr-h');if(th)th.innerHTML=l.trustH2;
+    var trs=trSec.querySelectorAll('.tr');
+    l.trustItems.forEach(function(v,i){if(!trs[i])return;var h3=trs[i].querySelector('h3'),p=trs[i].querySelector('p');if(h3)h3.textContent=v[0];if(p)p.textContent=v[1];});
+  }
+  // Calculator
+  var calcSec=document.querySelector('[aria-labelledby="calc-h"]');
+  if(calcSec){
+    var ck=calcSec.querySelector('.kicker');if(ck)ck.textContent=l.calcKicker;
+    var ch=calcSec.querySelector('#calc-h');if(ch)ch.innerHTML=l.calcH2;
+    var cp=calcSec.querySelector('.sec-head p');if(cp)cp.textContent=l.calcP;
+    var cfh=calcSec.querySelector('.calc-in h3');if(cfh)cfh.textContent=l.calcFormH;
+    var chn=calcSec.querySelector('.hint');if(chn)chn.textContent=l.calcHint;
+    var ids=['c-hours','c-share','c-own','c-rate','c-offers','c-value','c-win'];
+    ids.forEach(function(id,i){
+      var lbl=calcSec.querySelector('[for="'+id+'"]');
+      if(!lbl||!l.calcFields[i])return;
+      var out=lbl.querySelector('output');
+      lbl.textContent=l.calcFields[i][0];
+      if(out)lbl.appendChild(out);
+      var cf=lbl.closest('.cf');
+      if(cf){var sm=cf.querySelector('small');if(sm)sm.textContent=l.calcFields[i][1];}
+    });
+    var crh=calcSec.querySelector('.calc-out h3');if(crh)crh.textContent=l.calcResH;
+    var kpis=calcSec.querySelectorAll('.kpi span');l.kpiLabels.forEach(function(v,i){if(kpis[i])kpis[i].textContent=v;});
+    var cll=calcSec.querySelectorAll('.calc-list li');
+    l.calcList.forEach(function(v,i){if(!cll[i])return;var b=cll[i].querySelector('b');cll[i].textContent=v+' ';if(b)cll[i].appendChild(b);});
+    var ccta=calcSec.querySelector('.calc-out .btn');if(ccta)ccta.textContent=l.calcCta;
+    var cpl=calcSec.querySelector('.calc-plus');if(cpl)cpl.textContent=l.calcPlus;
+    var cnote=calcSec.querySelector('.calc-note');if(cnote)cnote.textContent=l.calcNote;
+  }
+  // Rates
+  var rtSec=document.querySelector('[aria-labelledby="rate-h"]');
+  if(rtSec){
+    var rk=rtSec.querySelector('.kicker');if(rk)rk.textContent=l.ratesKicker;
+    var rh=rtSec.querySelector('#rate-h');if(rh)rh.innerHTML=l.ratesH2;
+    var rp=rtSec.querySelector('.sec-head p');if(rp)rp.textContent=l.ratesP;
+    var rates=rtSec.querySelectorAll('.rate');
+    l.rateItems.forEach(function(v,i){if(!rates[i])return;
+      var sm=rates[i].querySelector('small'),p=rates[i].querySelector('p'),lis=rates[i].querySelectorAll('li');
+      if(sm)sm.textContent=v[0];if(p)p.textContent=v[1];
+      v[2].forEach(function(li,j){if(lis[j])lis[j].textContent=li;});
+    });
+    var rn=rtSec.querySelector('.rates-note');if(rn)rn.textContent=l.ratesNote;
+  }
+  // FAQ
+  var faqSec=document.querySelector('[aria-labelledby="faq-h"]');
+  if(faqSec){
+    var fk=faqSec.querySelector('.kicker');if(fk)fk.textContent=l.faqKicker;
+    var fh=faqSec.querySelector('#faq-h');if(fh)fh.innerHTML=l.faqH2;
+    var fl=faqSec.querySelector('.lead');if(fl)fl.textContent=l.faqLead;
+    var dets=faqSec.querySelectorAll('details');
+    l.faqs.forEach(function(v,i){if(!dets[i])return;
+      var sum=dets[i].querySelector('summary'),p=dets[i].querySelector('p');
+      if(sum)sum.textContent=v[0];if(p)p.textContent=v[1];
+    });
+  }
+  // Laptop section
+  var lsec=document.querySelector('.laptop-sec');
+  if(lsec){
+    var lh=lsec.querySelector('h2');if(lh)lh.innerHTML=l.laptopH2;
+    var lp=lsec.querySelector('p');if(lp)lp.textContent=l.laptopP;
+    var lb=lsec.querySelector('.btn');if(lb)lb.textContent=l.laptopCta;
+  }
+  // Contact
+  var ctSec=document.querySelector('[aria-labelledby="kontakt-h"]');
+  if(ctSec){
+    var ck2=ctSec.querySelector('.kicker');if(ck2)ck2.textContent=l.contactKicker;
+    var ch2=ctSec.querySelector('#kontakt-h');if(ch2)ch2.innerHTML=l.contactH2;
+    var cp2=ctSec.querySelector('.contact-grid p');if(cp2)cp2.textContent=l.contactP;
+    var cls=ctSec.querySelectorAll('.cl a');
+    l.contactLinks.forEach(function(v,i){if(!cls[i])return;var sm=cls[i].querySelector('small');if(sm)sm.textContent=v;});
+    l.contactLinkSpans.forEach(function(v,i){if(!cls[i])return;var sp=cls[i].querySelector('span');if(sp)sp.textContent=v;});
+  }
+  // Footer
+  $s('.footer-txt',l.footerTxt);
+  $s('.footer-port',l.footerPort);
+  $s('.footer-top',l.footerTop);
+}
+
+// Init
+document.querySelectorAll('.lang-btn').forEach(function(btn){
+  btn.addEventListener('click',function(){setLang(btn.dataset.l);});
+});
+var saved;try{saved=localStorage.getItem('ns-lang');}catch(e){}
+if(saved==='en') setLang('en');
 })();
 </script>
 </body>
